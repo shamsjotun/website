@@ -2470,3 +2470,51 @@ html[dir="rtl"] .footer-links a:hover {
   min-width: 44px;
   min-height: 44px;
 }
+
+/* Desktop header: keep the full Arabic company name on one line. */
+@media (min-width: 769px) {
+  .header-container {
+    padding-inline: clamp(1rem, 2vw, 2rem);
+    gap: clamp(0.65rem, 1.6vw, 1.6rem);
+  }
+
+  .header-container .logo {
+    flex: 0 0 auto;
+    gap: clamp(0.4rem, 0.9vw, 0.75rem);
+    font-size: clamp(1.15rem, 2.35vw, 2.05rem);
+    line-height: 1.25;
+    white-space: nowrap;
+  }
+
+  .header-container .header-company-logo {
+    flex: none;
+    height: clamp(44px, 4.5vw, 56px);
+  }
+
+  .header-container .nav-list {
+    gap: clamp(0.6rem, 1.65vw, 1.8rem);
+    white-space: nowrap;
+  }
+
+  .header-container .nav-link {
+    letter-spacing: normal;
+  }
+
+  .header-actions {
+    display: flex;
+    align-items: center;
+    gap: clamp(0.45rem, 0.9vw, 0.75rem);
+  }
+
+  .header-actions .cart-trigger-btn {
+    flex: none;
+    margin-inline: 0;
+  }
+
+  .header-actions .btn {
+    min-height: 44px;
+    padding-inline: clamp(0.65rem, 1.65vw, 1.65rem);
+    white-space: nowrap;
+    letter-spacing: normal;
+  }
+}
