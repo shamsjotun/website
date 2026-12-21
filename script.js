@@ -415,7 +415,30 @@ function renderPageDynamicCards(pageKey, cards) {
   // General pages with a single product-grid
   const grid = document.querySelector('.product-grid');
   if (grid) {
-    grid.innerHTML = cards.map((c, i) => buildCardHTML(c, i)).join('');
+    // Keep this routing rule limited to the Jotashield pilot.
+    const pilot = pageKey === 'jotun' ? grid.querySelector('[data-jotashield-pilot]') : null;
+    const exterior = pilot && cards.find(card => card.id === 'jotun-exterior');
+    if (exterior) {
+      const link = pilot.querySelector('a');
+      const label = link.querySelector('[data-jotashield-label]');
+      if (exterior.link === 'jotashield.html') {
+        link.setAttribute('href', exterior.link);
+      } else {
+        const inquiry = new URL('https://wa.me/201017088288');
+        inquiry.searchParams.set('text', 'السلام عليكم، بسأل عن دهانات جوتاشيلد للواجهات والسعر والتوفر.');
+        link.href = inquiry.href;
+        link.target = '_blank';
+        link.rel = 'noopener';
+        link.querySelector('p').textContent = 'اسأل المعرض عن النوع المناسب لواجهتك والسعر والتوفر.';
+        label.textContent = 'استفسر على واتساب ←';
+      }
+      grid.innerHTML = cards.map((c, i) => c === exterior
+        ? '<template data-jotashield-slot></template>'
+        : buildCardHTML(c, i)).join('');
+      grid.querySelector('[data-jotashield-slot]').replaceWith(pilot);
+    } else {
+      grid.innerHTML = cards.map((c, i) => buildCardHTML(c, i)).join('');
+    }
     setupCardAnimations();
   }
 }

@@ -26,6 +26,11 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300..900&amp;family=Outfit:wght@400&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
+  <style>
+    .jotashield-card-hit { display: flex; flex: 1; flex-direction: column; height: 100%; color: inherit; text-decoration: none; }
+    .jotashield-card-hit .product-info { flex: 1; }
+    .jotashield-card-hit:focus-visible { outline: 2px solid #ffd66c; outline-offset: -4px; }
+  </style>
 </head>
 <body>
 
@@ -107,22 +112,20 @@
           </div>
         </article>
 
-        <!-- Exterior Paints Card -->
-        <article class="product-card" onclick="window.location.href='index.html#contact'" data-testid="jotun-category-card-exterior">
-          <div class="product-image-container" data-testid="jotun-category-image-container-exterior">
-            <a href="index.html#contact" data-testid="jotun-category-image-link-exterior">
-              <img src="assets/exterior-paints-web.webp" width="758" height="1120" decoding="async" loading="lazy" id="img-exterior-paints-card" alt="دهانات خارجية" class="product-card-image" data-testid="jotun-category-image-exterior">
-            </a>
-          </div>
-          <div class="product-info">
-            <h3 class="product-title" data-testid="jotun-category-title-exterior"><a href="index.html#contact" style="color: inherit; text-decoration: none;">دهانات خارجية</a></h3>
-            <p class="product-desc" data-testid="jotun-category-desc-exterior">
-              أنظمة الدهانات والتكسيات الخارجية المقاومة للتقلبات الجوية لتوفير أقصى حماية واجهة لمبناك.
-            </p>
-            <div class="product-footer">
-              <a href="index.html#contact" class="btn btn-text" data-testid="jotun-category-button-exterior">عرض التفاصيل ←</a>
+        <!-- Jotashield pilot: one native link for the entire card. -->
+        <article class="product-card" id="jotun-exterior" data-jotashield-pilot data-testid="jotun-category-card-exterior">
+          <a class="jotashield-card-hit" href="jotashield.html">
+            <div class="product-image-container" data-testid="jotun-category-image-link-exterior">
+              <img src="assets/exterior-paints-web.webp" width="758" height="1120" decoding="async" loading="lazy" id="img-exterior-paints-card" alt="واجهة منزل مطلية بألوان خارجية" class="product-card-image" data-testid="jotun-category-image-exterior">
             </div>
-          </div>
+            <div class="product-info">
+              <h3 class="product-title" data-testid="jotun-category-title-exterior">دهانات جوتاشيلد للواجهات</h3>
+              <p class="product-desc" data-testid="jotun-category-desc-exterior">مجموعة دهانات يوتن الخارجية للواجهات. شوف تفاصيل المجموعة وألوان الواجهات، واسأل المعرض عن النوع المناسب لحالة السطح.</p>
+              <div class="product-footer">
+                <span class="btn btn-text" data-jotashield-label data-testid="jotun-category-button-exterior">عرض التفاصيل ←</span>
+              </div>
+            </div>
+          </a>
         </article>
 
       </div>
