@@ -13,8 +13,8 @@
   <link rel="canonical" href="https://shamsjotun.github.io/website/">
 
   <!-- Favicon -->
-  <link rel="icon" type="image/png" href="assets/shams-header-logo.png">
-  <link rel="apple-touch-icon" href="assets/shams-header-logo.png">
+  <link rel="icon" type="image/webp" href="assets/laura-shams-logo-round.webp">
+  <link rel="apple-touch-icon" href="assets/laura-shams-icon.png">
 
   <!-- Open Graph / Facebook -->
   <meta property="og:type" content="website">
@@ -62,7 +62,7 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300;400;500&family=Amiri:ital,wght@0,400;0,700;1,400&family=Aref+Ruqaa:wght@400;700&family=Cairo:wght@300;400;500;600;700;800;900&family=Outfit:wght@300;400;500;600;700&family=Tajawal:wght@400;500;700;800;900&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300..900&amp;family=Outfit:wght@400&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -71,7 +71,7 @@
   <header class="site-header" data-testid="header">
     <div class="header-container">
       <a href="#" class="logo" data-testid="navbar-logo">
-        <img src="assets/shams-header-logo.png" id="img-shams-logo-header" alt="شركة الشمس" class="header-company-logo">
+        <img src="assets/laura-shams-logo-round.webp" width="384" height="384" decoding="async" id="img-shams-logo-header" alt="شركة الشمس" class="header-company-logo">
         <span>شركة الشمس للدهانات والديكور</span>
       </a>
       <nav class="main-nav" data-testid="navbar-nav">
@@ -92,7 +92,7 @@
     <div class="hero-overlay"></div>
     <div class="hero-content">
       <div class="hero-brand-header-flex">
-        <img src="assets/shams-hero-logo.png" id="img-shams-logo-hero" alt="شعار شركة الشمس للدهانات والديكور" class="hero-company-logo">
+        <img src="assets/laura-shams-logo-full.webp" width="768" height="768" decoding="async" fetchpriority="high" id="img-shams-logo-hero" alt="شعار شركة الشمس للدهانات والديكور" class="hero-company-logo">
         <div class="hero-brand-text-group">
           <span class="hero-tagline" data-testid="hero-tagline">ألوان وتصميمات حرفية</span>
           <h1 class="hero-title" data-testid="hero-title">حوّل مساحتك الخاصة</h1>
@@ -105,6 +105,11 @@
         <a href="#showcase" class="btn btn-primary" data-testid="hero-cta-button">تصفح المجموعة</a>
         <a href="#contact" class="btn btn-primary" data-testid="hero-contact-button">اتصل بنا / طلب استشارة</a>
       </div>
+      <nav class="showroom-quick-links" aria-label="طرق التواصل مع المعرض" data-testid="showroom-quick-links">
+        <a class="showroom-link showroom-link-primary" href="https://wa.me/201017088288" target="_blank" rel="noopener"><svg class="showroom-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20.5 11.7a8.5 8.5 0 0 1-12.8 7.4L3.5 20.5l1.4-4.1A8.5 8.5 0 1 1 20.5 11.7Z"/><path d="M8.6 8.3c0 3 3.7 6.7 6.7 6.7l1.3-1.4-2.5-1.3-.9.9c-1.4-.7-2.1-1.4-2.8-2.8l.9-.9L10 7z"/></svg><span>واتساب المعرض</span></a>
+        <a class="showroom-link" href="tel:+201017088288" aria-label="اتصل بالمعرض على 01017088288"><svg class="showroom-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7.2 3.7 4.4 5a1.6 1.6 0 0 0-.9 1.8c1.1 7.1 6.6 12.6 13.7 13.7a1.6 1.6 0 0 0 1.8-.9l1.3-2.8-4.5-2.2-1.5 1.5a14 14 0 0 1-6.4-6.4l1.5-1.5z"/></svg><span>اتصال</span></a>
+        <a class="showroom-link" href="https://maps.app.goo.gl/JhyrButeCdhpLR7B8?g_st=ac" target="_blank" rel="noopener"><svg class="showroom-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 10c0 5.1-8 10-8 10s-8-4.9-8-10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.7"/></svg><span>الاتجاهات</span></a>
+      </nav>
     </div>
   </section>
 
@@ -128,8 +133,10 @@
             <a href="jotun.html" class="product-image-placeholder color-featured jotun-featured-placeholder" data-testid="product-image-placeholder-jotun">
               <!-- Jotun Logo Image from Assets (Desktop & Mobile) -->
               <div class="jotun-logo-wrapper">
-                <img src="assets/jotun-logo.png" id="img-jotun-logo" alt="Jotun | يوتن" class="jotun-image-logo jotun-logo-desktop" data-testid="jotun-image-logo">
-                <img src="assets/jotun-card-mobile.png" id="img-jotun-logo-mobile" alt="Jotun | يوتن" class="jotun-image-logo jotun-logo-mobile" data-testid="jotun-image-logo-mobile">
+                <picture class="jotun-card-picture">
+                  <source media="(max-width: 768px)" srcset="assets/jotun-card-mobile-web.webp">
+                  <img src="assets/jotun-logo-web.webp" width="1120" height="630" decoding="async" loading="lazy" id="img-jotun-logo" alt="Jotun | يوتن" class="jotun-image-logo" data-testid="jotun-image-logo">
+                </picture>
               </div>
             </a>
           </div>
@@ -148,7 +155,7 @@
         <article class="product-card" id="other-companies" onclick="window.location.href='decorations.html'" data-testid="product-card-decorations">
           <div class="product-image-container" data-testid="product-image-container-5">
             <a href="decorations.html" data-testid="product-image-link-5">
-              <img src="assets/decorations.png" id="img-decorations-card" alt="ديكورات" class="product-card-image" data-testid="product-image-5">
+              <img src="assets/decorations-web.webp" width="1120" height="630" decoding="async" loading="lazy" id="img-decorations-card" alt="ديكورات" class="product-card-image" data-testid="product-image-5">
             </a>
           </div>
           <div class="product-info">
@@ -166,7 +173,7 @@
         <article class="product-card" onclick="window.location.href='plastics.html'" data-testid="product-card-plastics">
           <div class="product-image-container" data-testid="product-image-container-3">
             <a href="plastics.html" data-testid="product-image-link-3">
-              <img src="assets/plastics.png" id="img-plastics-card" alt="بلاستيكات" class="product-card-image" data-testid="product-image-3">
+              <img src="assets/plastics-web.webp" width="1120" height="753" decoding="async" loading="lazy" id="img-plastics-card" alt="بلاستيكات" class="product-card-image" data-testid="product-image-3">
             </a>
           </div>
           <div class="product-info">
@@ -184,7 +191,7 @@
         <article class="product-card" onclick="window.location.href='lacquers.html'" data-testid="product-card-lacquers">
           <div class="product-image-container" data-testid="product-image-container-4">
             <a href="lacquers.html" data-testid="product-image-link-4">
-              <img src="assets/lacquers.png" id="img-lacquers-card" alt="لاكيهات" class="product-card-image" data-testid="product-image-4">
+              <img src="assets/lacquers-web.webp" width="1040" height="568" decoding="async" loading="lazy" id="img-lacquers-card" alt="لاكيهات" class="product-card-image" data-testid="product-image-4">
             </a>
           </div>
           <div class="product-info">
@@ -202,7 +209,7 @@
         <article class="product-card" onclick="window.location.href='primers.html'" data-testid="product-card-primers">
           <div class="product-image-container" data-testid="product-image-container-2">
             <a href="primers.html" data-testid="product-image-link-2">
-              <img src="assets/primers.png" id="img-primers-card" alt="تأسيسات" class="product-card-image" data-testid="product-image-2">
+              <img src="assets/primers-web.webp" width="1120" height="753" decoding="async" loading="lazy" id="img-primers-card" alt="تأسيسات" class="product-card-image" data-testid="product-image-2">
             </a>
           </div>
           <div class="product-info">
@@ -226,7 +233,7 @@
       <div class="section-header text-center">
         <div class="contact-header-top-row" data-testid="contact-header-top-row">
           <span class="section-subtitle">تواصل معنا</span>
-          <span class="contact-phone-text" data-testid="contact-phone-text-only">01017088288</span>
+          <a class="contact-phone-text" href="tel:+201017088288" dir="ltr" data-testid="contact-phone-text-only">01017088288</a>
         </div>
 
         <!-- Beautiful Contact Social Bar (Social Icons) -->
