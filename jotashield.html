@@ -16,11 +16,14 @@
     .jotashield-main { margin-top: var(--header-height); padding: clamp(1.4rem, 4vw, 3rem) 0 clamp(2.6rem, 5vw, 5rem); }
     .jotashield-main .container { max-width: 1120px; }
     .jotashield-back { color: #ffd66c; text-underline-offset: .3em; }
-    .jotashield-feature { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, .85fr); gap: clamp(1rem, 4vw, 3.5rem); padding: clamp(1rem, 4vw, 2.5rem); align-items: center; margin: 1rem 0; border: 1px solid rgba(236,169,8,.28); border-radius: 12px; background: radial-gradient(ellipse at top right, #172235, #050b15); }
+    .jotashield-feature { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, .85fr); grid-template-areas: "intro photo" "consult photo"; column-gap: clamp(1rem, 4vw, 3.5rem); row-gap: 0; padding: clamp(1rem, 4vw, 2.5rem); align-items: start; align-content: center; margin: 1rem 0; border: 1px solid rgba(236,169,8,.28); border-radius: 12px; background: radial-gradient(ellipse at top right, #172235, #050b15); }
     .jotashield-feature h1 { color: #f4f7fb; font-size: clamp(1.45rem, 3.25vw, 2.65rem); line-height: 1.45; margin-block: .45rem .65rem; }
     .jotashield-feature h2 { color: #ffd66c; font-size: clamp(1.05rem, 2vw, 1.25rem); margin-block: 1rem .3rem; }
     .jotashield-feature p { color: #d3dded; }
-    .jotashield-feature figure { margin: 0; }
+    .jotashield-intro { grid-area: intro; align-self: end; }
+    .jotashield-intro p { margin-bottom: 0; }
+    .jotashield-consult { grid-area: consult; align-self: start; }
+    .jotashield-feature figure { grid-area: photo; align-self: center; margin: 0; }
     .jotashield-feature img { width: 100%; height: clamp(245px, 29vw, 390px); object-fit: cover; object-position: center 65%; border-radius: 8px; display: block; }
     .jotashield-feature figcaption { color: #b9c8dc; font-size: .83rem; margin-block-start: .35rem; }
     .jotashield-links { display: flex; flex-wrap: wrap; gap: .55rem; }
@@ -28,13 +31,22 @@
     .jotashield-main a:focus-visible { outline: 2px solid #ffd66c; outline-offset: 3px; }
     @media (max-width: 768px) {
       .jotashield-main { margin-top: 0; }
-      .jotashield-feature { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+      .jotashield-feature { grid-template-columns: minmax(0, 1fr); grid-template-areas: "intro" "photo" "consult"; gap: .9rem; }
+      .jotashield-feature h2 { margin-block-start: 0; }
+      /* Keep the basket in the sticky header, outside the product content. */
+      .jotashield-page .header-container { display: grid; grid-template-columns: minmax(0, 1fr) 44px; justify-items: center; }
+      .jotashield-page .header-container .logo { grid-column: 1 / -1; }
+      .jotashield-page .header-container .main-nav { grid-row: 2; grid-column: 1; }
+      .jotashield-page .header-container .header-actions { display: flex; grid-row: 2; grid-column: 2; }
+      .jotashield-page .header-actions > .btn { display: none; }
+      .jotashield-page #header-cart-btn { margin-inline: 0; }
+      .jotashield-page #floating-cart-btn { display: none; }
       .jotashield-feature img { height: clamp(150px, 44vw, 230px); }
       .jotashield-links .btn { flex: 1 1 auto; }
     }
   </style>
 </head>
-<body>
+<body class="jotashield-page">
   <!-- Header Section -->
   <header class="site-header" data-testid="header">
     <div class="header-container">
@@ -59,10 +71,16 @@
     <div class="container">
       <a class="jotashield-back" href="jotun.html#jotun-categories">رجوع لتشكيلات يوتن</a>
       <article class="jotashield-feature">
-        <div>
+        <div class="jotashield-intro">
           <span class="hero-tagline">يوتن | دهانات خارجية</span>
           <h1>دهانات جوتاشيلد للواجهات</h1>
           <p>جوتاشيلد مجموعة من يوتن للدهانات الخارجية. اختيار النوع والتشطيب يبدأ من حالة السطح، سواء كانت الواجهة جديدة أو بتجدّد دهانها.</p>
+        </div>
+        <figure>
+          <img src="assets/exterior-paints-web.webp" width="758" height="1120" fetchpriority="high" alt="واجهة منزل مطلية بدرجات فاتحة ودافئة">
+          <figcaption>صورة توضيحية لواجهة مطلية.</figcaption>
+        </figure>
+        <div class="jotashield-consult">
           <h2>محتار تختار إيه لواجهتك؟</h2>
           <p>ابعت لنا صورة الواجهة وكود اللون لو معاك، وقول لنا إذا كانت جديدة أو إعادة دهان. نساعدك تختار وتعرف السعر والتوفر من المعرض.</p>
           <div class="jotashield-links">
@@ -72,10 +90,6 @@
           <p style="margin-top:.7rem;margin-bottom:.2rem"><small>اللون على الشاشة تقريبي. راجع العينة في المعرض قبل الاختيار.</small></p>
           <a class="jotashield-back" href="https://www.jotun.com/eg-ar/decorative/products/exterior/all-exterior-products" target="_blank" rel="noopener">دليل منتجات الدهان الخارجي من جوتن</a>
         </div>
-        <figure>
-          <img src="assets/exterior-paints-web.webp" width="758" height="1120" fetchpriority="high" alt="واجهة منزل مطلية بدرجات فاتحة ودافئة">
-          <figcaption>صورة توضيحية لواجهة مطلية.</figcaption>
-        </figure>
       </article>
       <nav class="showroom-quick-links" aria-label="طرق التواصل مع المعرض" data-testid="showroom-quick-links">
         <a class="showroom-link showroom-link-primary" href="https://wa.me/201017088288?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A8%D8%B3%D8%A3%D9%84%20%D8%B9%D9%86%20%D8%AF%D9%87%D8%A7%D9%86%D8%A7%D8%AA%20%D8%AC%D9%88%D8%AA%D8%A7%D8%B4%D9%8A%D9%84%D8%AF%20%D9%84%D9%84%D9%88%D8%A7%D8%AC%D9%87%D8%A7%D8%AA%20%D9%88%D8%A7%D9%84%D8%B3%D8%B9%D8%B1%20%D9%88%D8%A7%D9%84%D8%AA%D9%88%D9%81%D8%B1." target="_blank" rel="noopener"><svg class="showroom-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20.5 11.7a8.5 8.5 0 0 1-12.8 7.4L3.5 20.5l1.4-4.1A8.5 8.5 0 1 1 20.5 11.7Z"/><path d="M8.6 8.3c0 3 3.7 6.7 6.7 6.7l1.3-1.4-2.5-1.3-.9.9c-1.4-.7-2.1-1.4-2.8-2.8l.9-.9L10 7z"/></svg><span>واتساب المعرض</span></a>
@@ -89,7 +103,7 @@
     <div class="footer-container">
       <div class="footer-brand">
         <a href="index.html" class="footer-logo" data-testid="footer-logo">شركة الشمس للدهانات والديكور</a>
-        <p class="footer-tagline">نرتقي بالمساحات من خلال ألوان مدروسة، ومسامات فاخرة، وقطع تصميمية مميزة.</p>
+        <p class="footer-tagline">نرتقي بالمساحات من خلال ألوان مدروسة، وخامات فاخرة، وقطع تصميمية مميزة.</p>
       </div>
       
       <div class="footer-links-group">
