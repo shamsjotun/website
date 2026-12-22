@@ -1220,38 +1220,29 @@ p {
   direction: ltr;
 }
 
+/* Phone link aligned with the six contact icons, without a separate frame. */
 .footer-phone-text {
   width: 100%;
+  min-height: 44px;
   font-family: var(--font-family-body);
-  font-size: 0.9rem;
+  font-size: 0.95rem;
   font-weight: 700;
-  color: var(--primary-accent);
-  letter-spacing: 1px;
+  color: #ffffff;
   direction: ltr;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  height: 44px;
-  padding: 0 0.75rem;
+  gap: 0.4rem;
+  padding: 0 0.25rem;
   box-sizing: border-box;
-  background: rgba(236, 169, 8, 0.08);
-  border: 1px solid rgba(236, 169, 8, 0.3);
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.15);
   border-radius: 22px;
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.25);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
   text-decoration: none;
-  transition: var(--transition-smooth);
   white-space: nowrap;
 }
-
-.footer-phone-text:hover {
-  background: var(--primary-accent);
-  color: #012663;
-  border-color: var(--primary-accent);
-  box-shadow: 0 6px 20px rgba(236, 169, 8, 0.6);
-  transform: translateY(-2px);
-}
+.footer-phone-text:hover { background: var(--primary-accent); color: #012663; border-color: var(--primary-accent); }
+.footer-phone-text:focus-visible { outline: 2px solid #ffd66c; outline-offset: 3px; border-radius: 4px; }
 
 .footer-bottom {
   border-top: 1px solid rgba(255, 255, 255, 0.05);
@@ -1929,38 +1920,6 @@ html[dir="rtl"] .footer-links a:hover {
   transform: scale(1.35);
 }
 
-/* Floating Cart Button (positioned at bottom-left, styled exactly like the top header cart button) */
-.floating-cart-btn {
-  position: fixed;
-  bottom: 24px;
-  left: 24px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 44px;
-  height: 44px;
-  background: rgba(0, 16, 42, 0.94);
-  background-image: radial-gradient(circle at center, rgba(236, 169, 8, 0.15) 0%, rgba(236, 169, 8, 0.08) 100%);
-  border: 1px solid rgba(236, 169, 8, 0.4);
-  border-radius: 50%;
-  color: #eca908;
-  font-size: 1.15rem;
-  cursor: pointer;
-  z-index: 1050;
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5), 0 2px 8px rgba(236, 169, 8, 0.2);
-  transition: all 0.3s ease;
-}
-
-.floating-cart-btn:hover {
-  background: rgba(0, 20, 52, 0.98);
-  background-image: radial-gradient(circle at center, rgba(236, 169, 8, 0.25) 0%, rgba(236, 169, 8, 0.15) 100%);
-  border-color: #eca908;
-  transform: translateY(-2px);
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.65), 0 4px 14px rgba(236, 169, 8, 0.35);
-}
-
 /* Overlay */
 .shams-cart-overlay {
   position: fixed;
@@ -2404,11 +2363,6 @@ html[dir="rtl"] .footer-links a:hover {
   font-weight: 700;
 }
 
-.showroom-link-primary {
-  background: rgba(236, 169, 8, 0.12);
-  border-color: var(--primary-accent);
-}
-
 .showroom-link:hover {
   background: var(--primary-accent);
   color: var(--bg-color);
@@ -2517,4 +2471,24 @@ html[dir="rtl"] .footer-links a:hover {
     white-space: nowrap;
     letter-spacing: normal;
   }
+}
+
+/* Stage 2: one basket in the header across all storefront pages. */
+@media (max-width: 768px) {
+  .header-container {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 44px;
+    justify-items: center;
+    align-items: center;
+  }
+  .header-container .logo { grid-column: 1 / -1; }
+  .header-container .main-nav { grid-row: 2; grid-column: 1; }
+  .header-container .header-actions {
+    display: flex;
+    grid-row: 2;
+    grid-column: 2;
+    align-items: center;
+  }
+  .header-actions > .btn { display: none; }
+  #header-cart-btn { margin-inline: 0; }
 }
