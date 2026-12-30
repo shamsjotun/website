@@ -2545,3 +2545,44 @@ html[dir="rtl"] .footer-links a:hover {
 #home-tools .tool-pair a:hover{background:#143252}
 @font-face{font-family:"Almarai";src:url("assets/shams-calc/Almarai-Light.ttf") format("truetype");font-weight:300;font-display:swap}
 #home-tools #tools-tip{font:300 12px/17px "Almarai",sans-serif;color:#a1b2c5;margin-top:8px}
+
+/* Shared footer */
+#shams-info{background:#020b18;color:white;font:14px/1.9 Outfit,"Shams Kufi",sans-serif;border-top:2px solid #eca908}
+#shams-info *{box-sizing:border-box}
+#shams-info :is(a,button){display:flex;align-items:center;justify-content:center;min-height:44px;text-decoration:none;font:inherit;cursor:pointer;border:0;background:none;color:#e0ecf8;padding:0}
+#shams-info :is(a,button):is(:hover,:focus-visible){color:#ffcc55;outline:2px solid #eca908;outline-offset:1px;border-radius:8px}
+#shams-info :is(.nv-footer-container,.nv-footer-bottom-container){max-width:1200px;margin:auto;display:grid;padding:32px 16px;gap:24px;grid-template-columns:1.4fr .8fr 1fr 1.3fr;text-align:center}
+#shams-info .nv-footer-logo{flex-direction:column;gap:12px;font-weight:700}
+#shams-info .nv-footer-tagline,#shams-info .nv-copyright{color:#adc1d6;font-size:13px}
+#shams-info .nv-footer-heading,#shams-info h2,#shams-info .nv-footer-phone-text{color:#ffc33d;font-weight:700;font-size:18px;margin:0 0 12px}
+#shams-info ul{padding:0;list-style:none;margin:0}
+#shams-info li button{width:100%}
+#shams-info .nv-footer-icons-row{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}
+#shams-info .nv-social-icon-btn{background:#0a223b;border:1px solid #254661;border-radius:14px;flex-direction:column;gap:6px;font-size:13px;min-height:80px}
+#shams-info i{color:#ffc33d;font-size:23px}
+#shams-info svg{width:20px;height:20px;margin:6px}
+#shams-info .nv-footer-bottom{border-top:1px solid #23405a;background:#04142a}
+#shams-info .nv-footer-bottom-container,#shams-info .nv-footer-bottom-links{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:10px 16px}
+#shams-info dialog{border:1px solid #375778;background:#071d33;color:white;border-radius:20px;padding:20px;width:min(92vw,510px);max-height:86dvh;line-height:2}
+#shams-info dialog::backdrop{background:#010814da}
+#shams-info form{float:left}
+#shams-info form button{width:44px;background:#133450;border-radius:50%;font-size:28px}
+#shams-info dialog a[href^="tel:+204"]{display:inline;color:#ffd36c}
+@media(max-width:940px){#shams-info .nv-footer-container{grid-template-columns:1fr 1fr;gap:18px 6px;padding:22px 12px}#shams-info .nv-footer-brand,#shams-info .nv-footer-links-group:last-child{grid-column:1/-1}#shams-info .nv-footer-links-group:last-child{grid-row:2;width:min(100%,420px);margin:auto}#shams-info .nv-footer-bottom-container{flex-direction:column-reverse;gap:0}#shams-info .nv-footer-bottom-links{padding:0}#shams-info{font-size:13px}#shams-info .nv-footer-tagline{max-width:390px;margin:8px auto}#shams-info .nv-footer-heading{margin-bottom:4px;font-size:16px}}
+
+#shams-info .nv-social-icon-btn{background:none;border:none;gap:3px}
+#shams-info .nv-social-icon-btn i{display:grid;place-items:center;width:54px;height:54px;border-radius:50%;background:#0a223b;border:1px solid #34536e}
+#shams-info .nv-social-icon-btn:hover i{border-color:#eca908}
+#shams-info .nv-footer-phone-text{direction:ltr;margin:0}#shams-info .nv-footer-tagline{margin:0 auto}#shams-info .nv-footer-phone-row{display:flex;justify-content:center}#shams-info .nv-social-icon-btn i{width:60px;height:60px;font-size:25px}#shams-info .nv-footer-bottom-container{justify-content:center}#shams-info .nv-copyright{margin:6px 0}
+#shams-info dialog {margin:auto; text-align:right; color-scheme:dark}
+#shams-info dialog h2 {margin-block:6px 18px}
+#shams-info dialog::backdrop {backdrop-filter:blur(3px)}
+#shams-info dialog form button {line-height:1}
+#shams-info dialog .nv-social-icon-btn {min-width:0}
+#shams-info .nv-social-icon-btn span {white-space:nowrap}
+#shams-info .nv-footer-phone-text {font-family:Outfit,sans-serif}
+#shams-info .nv-footer-logo img {display:block;object-fit:contain}
+#shams-info .nv-footer-links li {list-style:none}
+#shams-info .nv-footer-links-group {min-width:0}
+#shams-info .nv-footer-icons-row {grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:350px){#shams-info dialog{padding:14px}#shams-info .nv-social-icon-btn{font-size:12px}}

@@ -532,3 +532,85 @@ function setupCardAnimations() {
   });
 }
 
+
+// Shared public footer. Retain the original navigation if dialogs are unavailable.
+document.addEventListener('DOMContentLoaded', () => {
+  const oldFooter = document.querySelector('footer.site-footer');
+  if (!oldFooter || typeof HTMLDialogElement === 'undefined' ||
+      !HTMLDialogElement.prototype.showModal) return;
+  const info = document.createElement('div');
+  info.id = 'shams-info';
+  info.dir = 'rtl';
+  info.innerHTML = `<footer id="sunfoot" class="nv-site-footer" data-testid="footer">
+    <div class="nv-footer-container">
+      <div class="nv-footer-brand">
+        <a href="./" class="nv-footer-logo" data-testid="footer-logo"><img width="76" height="76" alt="" src="assets/laura-shams-logo-round.webp">شركة الشمس للدهانات والديكور</a><div class="nv-footer-phone-row" data-testid="footer-phone-row">
+            <a href="tel:+201017088288" class="nv-footer-phone-text" data-testid="footer-phone-text-only" aria-label="اتصل بالمعرض على 01017088288"><svg class="nv-showroom-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7.2 3.7 4.4 5a1.6 1.6 0 0 0-.9 1.8c1.1 7.1 6.6 12.6 13.7 13.7a1.6 1.6 0 0 0 1.8-.9l1.5-2.8-4.5-2.2-2.7 1.8a12.1 12.1 0 0 1-6.3-6.3l1.8-2.7-2.2-4.5Z"></path></svg><span>01017088288</span></a>
+          </div>
+        <p class="nv-footer-tagline">نرتقي بالمساحات من خلال ألوان مدروسة، وخامات فاخرة، وقطع تصميمية مميزة.</p>
+      </div>
+      
+      <div class="nv-footer-links-group">
+        <h4 class="nv-footer-heading">المجموعات</h4>
+        <ul class="nv-footer-links">
+          <li><a href="jotun.html" data-testid="footer-link-jotun">منتجات يوتن</a></li>
+          <li><a href="decorations.html" data-testid="footer-link-decorations">الديكورات</a></li>
+          <li><a href="plastics.html" data-testid="footer-link-plastics">البلاستيكات</a></li>
+          <li><a href="lacquers.html" data-testid="footer-link-lacquers">اللاكيهات</a></li>
+          <li><a href="primers.html" data-testid="footer-link-primers">التأسيسات</a></li>
+        </ul>
+      </div>
+
+      <div class="nv-footer-links-group">
+        <h4 class="nv-footer-heading">الشركة</h4>
+        <ul class="nv-footer-links">
+          
+          
+          
+        <li><button type="button" data-panel="about" aria-haspopup="dialog">قصتنا</button></li><li><button type="button" data-panel="contact" aria-haspopup="dialog">اتصل بنا</button></li><li><button type="button" data-panel="terms" aria-haspopup="dialog">شروط الخدمة</button></li><li><button type="button" data-panel="privacy" aria-haspopup="dialog">سياسة الخصوصية</button></li><li><button type="button" data-panel="sustainability" aria-haspopup="dialog">الاستدامة والبيئة</button></li></ul>
+      </div>
+
+      <div class="nv-footer-links-group">
+        <h4 class="nv-footer-heading">التواصل</h4>
+        <div class="nv-footer-social-icons-list" data-testid="footer-social-icons-list">
+          <div class="nv-footer-icons-row">
+            <a href="tel:+201017088288" class="nv-social-icon-btn phone" title="اتصال تلفوني" data-testid="footer-social-phone" aria-label="اتصال">
+              <i aria-hidden="true" class="fa-solid fa-phone"></i><span>اتصال</span></a>
+            <a href="https://wa.me/201017088288" target="_blank" rel="noopener" class="nv-social-icon-btn whatsapp" title="واتساب" data-testid="footer-social-whatsapp" aria-label="واتساب">
+              <i aria-hidden="true" class="fa-brands fa-whatsapp"></i><span>واتساب</span></a>
+            <a href="https://www.facebook.com/shams.jotun" target="_blank" rel="noopener" class="nv-social-icon-btn facebook" title="فيسبوك" data-testid="footer-social-facebook" aria-label="فيسبوك">
+              <i aria-hidden="true" class="fa-brands fa-facebook-f"></i><span>فيسبوك</span></a>
+            <a href="https://www.instagram.com/shamsjotun/" target="_blank" rel="noopener" class="nv-social-icon-btn instagram" title="إنستغرام" data-testid="footer-social-instagram" aria-label="إنستجرام">
+              <i aria-hidden="true" class="fa-brands fa-instagram"></i><span>إنستجرام</span></a>
+            <a href="https://www.tiktok.com/@shams.jotun?_r=1&amp;_t=ZS-98oRNRjD4mS" target="_blank" rel="noopener" class="nv-social-icon-btn tiktok" title="تيك توك" data-testid="footer-social-tiktok" aria-label="تيك توك">
+              <i aria-hidden="true" class="fa-brands fa-tiktok"></i><span>تيك توك</span></a>
+            <a href="https://maps.app.goo.gl/JhyrButeCdhpLR7B8?g_st=ac" target="_blank" rel="noopener" class="nv-social-icon-btn maps" title="خرائط جوجل" data-testid="footer-social-maps" aria-label="الاتجاهات">
+              <i aria-hidden="true" class="fa-solid fa-location-dot"></i><span>الاتجاهات</span></a>
+          </div>
+          
+        </div>
+      </div>
+    </div>
+    
+    <div class="nv-footer-bottom">
+      <div class="nv-footer-bottom-container">
+        <p class="nv-copyright" data-testid="footer-copyright">© 2026 شركة الشمس للدهانات والديكور. جميع الحقوق محفوظة.</p>
+        
+      </div>
+    </div>
+  </footer>
+<dialog id="sun-about" aria-labelledby="title-about"><form method="dialog"><button aria-label="إغلاق">×</button></form><h2 id="title-about">قصتنا</h2><div>شركة الشمس للدهانات والديكور، وكيل معتمد لدهانات يوتن. نساعد عملاءنا وفناني الدهانات على اختيار الألوان والخامات المناسبة، من خلال توفير منتجات متنوعة وخدمة تركيب الألوان والاستشارات. نسعى دائمًا إلى تطوير تجربة عملائنا، ونجمع بين الخبرة العملية والأدوات الرقمية الذكية لتسهيل الاختيار والتخطيط قبل التنفيذ.</div></dialog>
+<dialog id="sun-sustainability" aria-labelledby="title-sustainability"><form method="dialog"><button aria-label="إغلاق">×</button></form><h2 id="title-sustainability">الاستدامة والبيئة</h2><div>نؤمن بأن اختيار الدهان المناسب والتخطيط الجيد يساعدان على تقليل الهدر والاستفادة من الخامات بصورة أفضل. ننصح بحساب الكميات قبل الشراء، واتباع تعليمات الاستخدام والتهوية والتخزين الموضحة على عبوة كل منتج، والتعامل المسؤول مع بقايا الدهانات وعبواتها وفق الإرشادات المحلية.</div></dialog>
+<dialog id="sun-contact" aria-labelledby="title-contact"><form method="dialog"><button aria-label="إغلاق">×</button></form><h2 id="title-contact">اتصل بنا</h2><div>يسعدنا تواصلك معنا لاستفسارات المنتجات والألوان والديكورات وخدمات المعرض.<br>المحمول وواتساب <bdi>01017088288</bdi><br>الأرضي <a href="tel:+20472588686">0472588686</a><br>كفر الشيخ – دسوق – سنهور المدينة – أول طريق المحطة – أمام مسجد فيصل – بجوار موقف السيارات.<div class="nv-footer-icons-row"><a href="tel:+201017088288" class="nv-social-icon-btn phone" title="اتصال تلفوني" data-testid="footer-social-phone" aria-label="اتصال">
+              <i aria-hidden="true" class="fa-solid fa-phone"></i><span>اتصال</span></a><a href="https://wa.me/201017088288" target="_blank" rel="noopener" class="nv-social-icon-btn whatsapp" title="واتساب" data-testid="footer-social-whatsapp" aria-label="واتساب">
+              <i aria-hidden="true" class="fa-brands fa-whatsapp"></i><span>واتساب</span></a><a href="https://maps.app.goo.gl/JhyrButeCdhpLR7B8?g_st=ac" target="_blank" rel="noopener" class="nv-social-icon-btn maps" title="خرائط جوجل" data-testid="footer-social-maps" aria-label="الاتجاهات">
+              <i aria-hidden="true" class="fa-solid fa-location-dot"></i><span>الاتجاهات</span></a></div></div></dialog>
+<dialog id="sun-privacy" aria-labelledby="title-privacy"><form method="dialog"><button aria-label="إغلاق">×</button></form><h2 id="title-privacy">سياسة الخصوصية</h2><div>نحترم خصوصية زوار موقعنا. تُعالَج صورة الغرفة داخل المتصفح. عند الحفظ، يخزّن دفتر ألوان بيتك اختياراتك محليًا في المتصفح، مع صورة مصغّرة إذا اخترت ذلك. يمكنك حذف غرفة من الدفتر أو مسح الدفتر بالكامل. الصور التي نزّلتها تُحذف منفصلةً من جهازك.<br><br>تُحفظ سلة المنتجات محليًا، وعند طلبها يفتح واتساب برسالة مُعدّة فيها تفاصيل الطلب. تستعين الصفحة بخدمات خارجية للخطوط والأيقونات. عند فتح الخرائط أو الحاسبة أو منصات التواصل تسري سياسات تلك الخدمات. عند مراسلتنا يصل للمعرض محتوى رسالتك وبيانات التواصل التي تظهرها المنصة.</div></dialog>
+<dialog id="sun-terms" aria-labelledby="title-terms"><form method="dialog"><button aria-label="إغلاق">×</button></form><h2 id="title-terms">شروط الخدمة</h2><div>الموقع وأدواته تساعدك على تصفح المنتجات والتخطيط للدهانات. نتائج الحاسبة تقديرية، ودرجات الألوان على الشاشة تقريبية وتتأثر بالإضاءة والشاشة؛ يُرجى مراجعة عينة فعلية ومواصفات المنتج والسعر والتوافر مع المعرض قبل الشراء.</div></dialog>`;
+  info.querySelectorAll('[data-panel]').forEach(button => {
+    const dialog = info.querySelector('#sun-' + button.dataset.panel);
+    button.setAttribute('aria-controls', dialog.id);
+    button.addEventListener('click', () => dialog.showModal());
+  });
+  oldFooter.replaceWith(info);
+});
