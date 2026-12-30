@@ -2605,6 +2605,7 @@ html[dir="rtl"] .footer-links a:hover {
 }
 
 #shams-info .nv-footer-logo {gap:12px;line-height:1.32;width:fit-content;margin-inline:auto}
+@media (max-width:768px) {#shams-info .nv-footer-logo {gap:17px}}
 #shams-info .nv-footer-logo img {width:104px;height:104px;margin:-14px auto -14px}
 #shams-info .nv-footer-phone-text {min-height:26px;line-height:1.2}
 #shams-info .nv-footer-tagline {margin-top:18px;line-height:1.55;text-wrap:balance}
