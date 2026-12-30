@@ -2601,13 +2601,14 @@ html[dir="rtl"] .footer-links a:hover {
 .contact-social-bar .social-icon-btn i {color:#ffc33d}
 @media (min-width:941px) {
   #shams-info .nv-footer-social-icons-list .nv-footer-icons-row:first-child {margin-top:22px}
-  #shams-info .nv-footer-logo {gap:2px;margin-top:-16px}
-  #shams-info .nv-footer-phone-text {min-height:36px}
-  #shams-info .nv-footer-phone-row {padding-bottom:4px}
   #shams-info .nv-footer-logo img {width:104px;height:104px;border:none;box-shadow:none}
 }
 
-#shams-info .nv-footer-tagline {margin-top:1.9em}
+#shams-info .nv-footer-logo {gap:0;line-height:1.45}
+#shams-info .nv-footer-logo img {width:104px;height:104px;margin:-14px auto -11px}
+#shams-info .nv-footer-phone-text {min-height:30px;line-height:1.35}
+#shams-info .nv-footer-tagline {margin-top:18px;line-height:1.55;text-wrap:balance}
+@media (min-width:941px) {#shams-info .nv-footer-brand {margin-top:-18px}}
 .consultation-short {display:none}
 @media (max-width:768px) {
   .consultation-title-box {padding:16px 12px;max-width:460px}
