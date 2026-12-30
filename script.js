@@ -612,5 +612,13 @@ document.addEventListener('DOMContentLoaded', () => {
     button.setAttribute('aria-controls', dialog.id);
     button.addEventListener('click', () => dialog.showModal());
   });
+  info.querySelectorAll(".nv-footer-brand a").forEach(link => {
+    link.addEventListener("pointerdown", event => {
+      if (event.pointerType === "touch") link.classList.add("touching");
+    });
+    for (const type of ["pointerup", "pointercancel", "lostpointercapture"]) {
+      link.addEventListener(type, () => link.classList.remove("touching"));
+    }
+  });
   oldFooter.replaceWith(info);
 });
