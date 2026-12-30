@@ -615,16 +615,15 @@ document.addEventListener('DOMContentLoaded', () => {
   info.querySelectorAll(".nv-footer-brand a").forEach(link => {
     link.addEventListener("pointerdown", event => {
       if (event.pointerType === "touch") link.classList.add("touching");
-      if (event.pointerType === "touch" && event.target.matches("img")) link.classList.add("logo-pressed");
+      if (event.pointerType === "touch" && link.matches(".nv-footer-logo")) link.classList.add("logo-pressed");
     });
     for (const type of ["pointerup", "pointercancel", "lostpointercapture"]) {
       link.addEventListener(type, () => link.classList.remove("touching", "logo-pressed"));
     }
   });
   // Let a quick tap on the emblem render before navigating home.
-  const emblem = info.querySelector(".nv-footer-logo img");
-  const homeLink = emblem.closest("a");
-  emblem.addEventListener("click", event => {
+  const homeLink = info.querySelector(".nv-footer-logo");
+  homeLink.addEventListener("click", event => {
     if (event.defaultPrevented || event.button !== 0 || event.metaKey ||
         event.ctrlKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
@@ -633,7 +632,7 @@ document.addEventListener('DOMContentLoaded', () => {
     setTimeout(() => {
       homeLink.classList.remove("logo-flash");
       location.assign(homeLink.href);
-    }, 400);
+    }, matchMedia("(pointer: coarse)").matches ? 650 : 400);
   });
   oldFooter.replaceWith(info);
 });
