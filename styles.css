@@ -2550,7 +2550,7 @@ html[dir="rtl"] .footer-links a:hover {
 #shams-info{background:#020b18;color:white;font:14px/1.9 Outfit,"Shams Kufi",sans-serif;border-top:2px solid #eca908}
 #shams-info *{box-sizing:border-box}
 #shams-info :is(a,button){display:flex;align-items:center;justify-content:center;min-height:44px;text-decoration:none;font:inherit;cursor:pointer;border:0;background:none;color:#e0ecf8;padding:0}
-#shams-info :is(a,button):is(:hover,:focus-visible){color:#ffcc55;outline:2px solid #eca908;outline-offset:1px;border-radius:8px}
+#shams-info :is(a,button):is(:hover,:active,:focus-visible){color:#ffcc55;outline:none}
 #shams-info :is(.nv-footer-container,.nv-footer-bottom-container){max-width:1200px;margin:auto;display:grid;padding:32px 16px;gap:24px;grid-template-columns:1.4fr .8fr 1fr 1.3fr;text-align:center}
 #shams-info .nv-footer-logo{flex-direction:column;gap:12px;font-weight:700}
 #shams-info .nv-footer-tagline,#shams-info .nv-copyright{color:#adc1d6;font-size:13px}
@@ -2572,7 +2572,7 @@ html[dir="rtl"] .footer-links a:hover {
 
 #shams-info .nv-social-icon-btn{background:none;border:none;gap:3px}
 #shams-info .nv-social-icon-btn i{display:grid;place-items:center;width:54px;height:54px;border-radius:50%;background:#0a223b;border:1px solid #34536e}
-#shams-info .nv-social-icon-btn:hover i{border-color:#eca908}
+#shams-info .nv-social-icon-btn:is(:hover,:active,:focus-visible) i{border-color:#eca908}
 #shams-info .nv-footer-phone-text{direction:ltr;margin:0}#shams-info .nv-footer-tagline{margin:0 auto}#shams-info .nv-footer-phone-row{display:flex;justify-content:center}#shams-info .nv-social-icon-btn i{width:60px;height:60px;font-size:25px}#shams-info .nv-footer-bottom-container{justify-content:center}#shams-info .nv-copyright{margin:6px 0}
 #shams-info dialog {margin:auto; text-align:right; color-scheme:dark}
 #shams-info dialog h2 {margin-block:6px 18px}
@@ -2587,21 +2587,19 @@ html[dir="rtl"] .footer-links a:hover {
 #shams-info .nv-footer-icons-row {grid-template-columns:repeat(3,minmax(0,1fr))}
 @media(max-width:350px){#shams-info dialog{padding:14px}#shams-info .nv-social-icon-btn{font-size:12px}}
 
-/* Desktop pointer feedback; retain visible keyboard focus. */
-@media (min-width: 941px) {
-  #shams-info :is(a,button):hover:not(:focus-visible) {
-    outline: none;
-  }
-  #shams-info .nv-social-icon-btn i {
-    transition: border-color .16s ease;
-  }
-  #shams-info .nv-footer-logo img {
-    width: 84px;
-    height: 84px;
-    border: none;
-    box-shadow: none;
-  }
-  .contact-social-bar .social-icon-btn i {
-    color: #ffc33d;
-  }
+/* Shared footer interaction on touch, pointer and keyboard */
+#shams-info :is(a,button), .contact-social-bar .social-icon-btn {
+  -webkit-tap-highlight-color: transparent;
+}
+#shams-info :is(a,button):focus-visible {
+  text-decoration: underline 2px;
+  text-underline-offset: 4px;
+}
+#shams-info .nv-social-icon-btn i {transition: border-color .12s ease}
+#shams-info .nv-social-icon-btn:active i {transition: none}
+#shams-info .nv-footer-social-icons-list .nv-footer-icons-row:first-child {margin-top:16px}
+.contact-social-bar .social-icon-btn i {color:#ffc33d}
+@media (min-width:941px) {
+  #shams-info .nv-footer-social-icons-list .nv-footer-icons-row:first-child {margin-top:22px}
+  #shams-info .nv-footer-logo img {width:84px;height:84px;border:none;box-shadow:none}
 }
