@@ -615,9 +615,10 @@ document.addEventListener('DOMContentLoaded', () => {
   info.querySelectorAll(".nv-footer-brand a").forEach(link => {
     link.addEventListener("pointerdown", event => {
       if (event.pointerType === "touch") link.classList.add("touching");
+      if (event.pointerType === "touch" && event.target.matches("img")) link.classList.add("logo-pressed");
     });
     for (const type of ["pointerup", "pointercancel", "lostpointercapture"]) {
-      link.addEventListener(type, () => link.classList.remove("touching"));
+      link.addEventListener(type, () => link.classList.remove("touching", "logo-pressed"));
     }
   });
   oldFooter.replaceWith(info);
