@@ -2603,3 +2603,23 @@ html[dir="rtl"] .footer-links a:hover {
   #shams-info .nv-footer-social-icons-list .nv-footer-icons-row:first-child {margin-top:22px}
   #shams-info .nv-footer-logo img {width:84px;height:84px;border:none;box-shadow:none}
 }
+
+#shams-info .nv-footer-tagline {margin-top:1.9em}
+.consultation-short {display:none}
+@media (max-width:768px) {
+  .consultation-title-box {padding:16px 12px;max-width:460px}
+  .consultation-title-box .consultation-title {
+    font-size:clamp(18px,5.6vw,24px) !important;
+    line-height:1.6;
+    margin-bottom:6px !important;
+  }
+  .consultation-title-box .consultation-description {
+    font-size:clamp(14px,3.6vw,16px) !important;
+    line-height:1.75 !important;
+    text-wrap:balance;
+  }
+  .consultation-full {display:none}
+  .consultation-short {display:inline}
+  .consultation-link-container {margin-top:10px}
+  .consultation-whatsapp-link {font-size:15px;min-height:44px}
+}
