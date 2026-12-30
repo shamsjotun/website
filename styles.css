@@ -2586,3 +2586,22 @@ html[dir="rtl"] .footer-links a:hover {
 #shams-info .nv-footer-links-group {min-width:0}
 #shams-info .nv-footer-icons-row {grid-template-columns:repeat(3,minmax(0,1fr))}
 @media(max-width:350px){#shams-info dialog{padding:14px}#shams-info .nv-social-icon-btn{font-size:12px}}
+
+/* Desktop pointer feedback; retain visible keyboard focus. */
+@media (min-width: 941px) {
+  #shams-info :is(a,button):hover:not(:focus-visible) {
+    outline: none;
+  }
+  #shams-info .nv-social-icon-btn i {
+    transition: border-color .16s ease;
+  }
+  #shams-info .nv-footer-logo img {
+    width: 84px;
+    height: 84px;
+    border: none;
+    box-shadow: none;
+  }
+  .contact-social-bar .social-icon-btn i {
+    color: #ffc33d;
+  }
+}
