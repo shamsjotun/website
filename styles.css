@@ -2492,3 +2492,56 @@ html[dir="rtl"] .footer-links a:hover {
   .header-actions > .btn { display: none; }
   #header-cart-btn { margin-inline: 0; }
 }
+
+/* Home calculator only */
+@font-face{font-family:"Shams Kufi";src:url("assets/shams-calc/kufi.woff") format("woff");font-weight:400 700;font-display:swap}
+.home-tools{padding-top:clamp(24px,4vw,56px)}
+.paint-estimate{
+  display:flex;align-items:center;gap:clamp(18px,3vw,38px);
+  padding:clamp(22px,3vw,38px);border:1px solid #eca90891;border-radius:22px;
+  background:radial-gradient(ellipse at right top,#eca90818,transparent 54%),linear-gradient(110deg,#04142a,#020b18);
+  color:white;font-family:Outfit,"Shams Kufi",sans-serif;text-align:right;
+}
+.paint-estimate__art{width:clamp(92px,10vw,134px);height:auto;flex:none}
+.paint-estimate__copy{flex:1;min-width:0}
+.paint-estimate h2,.paint-estimate p,.paint-estimate a{font-family:inherit;margin:0;letter-spacing:normal}
+.paint-estimate h2{font-size:clamp(19px,2.1vw,28px);font-weight:700;line-height:1.7;color:white;text-wrap:balance}
+.paint-estimate p{color:#d2deec;font-size:clamp(13px,1.15vw,15px);line-height:2;margin-top:6px;text-wrap:pretty}
+.paint-estimate a{display:inline-flex;justify-content:center;align-items:center;gap:14px;color:#020b18;background:#eca908;font-size:16px;font-weight:700;min-height:54px;padding:10px 24px;border-radius:13px;text-decoration:none;white-space:nowrap}
+.paint-estimate a:hover{background:#ffc744}
+.paint-estimate a:focus-visible{outline:3px solid white;outline-offset:5px}
+@media(max-width:760px){
+ .paint-estimate{flex-direction:column;text-align:center;gap:15px;padding:21px 16px 22px}
+ .paint-estimate__art{width:84px}
+ .paint-estimate h2{font-size:clamp(16px,4.8vw,22px)}
+ .paint-estimate p{max-width:36ch;text-wrap:balance}
+ .paint-estimate a{width:min(100%,340px);min-height:50px}
+}
+
+/* Keep this anchor clear of the fixed header, in addition to page scroll padding. */
+#home-tools{scroll-margin-top:8px}
+.paint-estimate__action{display:grid;justify-items:center;gap:6px}
+.paint-estimate__action small{font:400 12px/1.5 "Shams Kufi",sans-serif;color:#d2deec;white-space:nowrap}
+@media(max-width:768px){#home-tools{scroll-margin-top:22px}}
+@media(max-width:760px){
+ .paint-estimate{gap:9px;padding-block:16px 15px}
+ .paint-estimate__action{width:100%}
+}
+@media(max-width:760px){
+ .paint-estimate{padding-block:13px 12px}
+ .paint-estimate__action{gap:2px}
+ .paint-estimate__action small{font-size:11px;line-height:1.45}
+ .paint-estimate a{width:min(100%,200px);min-height:46px;padding-block:7px}
+}
+.tool-pair{display:grid;grid-template-columns:repeat(2,1fr);gap:5px 12px;width:min(46%,420px)}
+.tool-pair svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.tool-pair a{width:100%;box-sizing:border-box;flex-direction:column;gap:4px;padding:10px 2px;font-size:clamp(11px,1.1vw,14px);border:1px solid #eca908}
+.tool-pair a:nth-child(2){color:#ffbf27;background:#04142a}
+.tool-pair a:nth-child(2):hover{background:#102848}
+.tool-pair small{grid-column:1/-1;text-align:center;color:#d2deec;font-size:11px}
+@media(max-width:760px){.tool-pair{width:min(100%,410px);column-gap:8px}.tool-pair a{font-size:clamp(10px,3.15vw,13px);padding:7px 1px}.paint-estimate__art{width:68px}}
+#home-tools .tool-pair a{background:#0a2039;border-color:#886821;color:white}
+#home-tools .tool-pair svg{color:#ffbf27}
+#home-tools .tool-pair a:hover{background:#143252}
+@font-face{font-family:"Almarai";src:url("assets/shams-calc/Almarai-Light.ttf") format("truetype");font-weight:300;font-display:swap}
+#home-tools #tools-tip{font:300 12px/17px "Almarai",sans-serif;color:#a1b2c5;margin-top:8px}
