@@ -2651,13 +2651,13 @@ html[dir="rtl"] .footer-links a:hover {
 @media (hover:hover) {
   #shams-info .nv-footer-logo img:hover {
     transform:scale(1.05);
-    filter:drop-shadow(0 0 4px #ffcf40d9) drop-shadow(0 0 12px #eca908b8);
+    filter:drop-shadow(0 0 4px #ffcf40b8) drop-shadow(0 0 12px #eca9089c);
   }
 }
 #shams-info .nv-footer-logo:is(.logo-pressed,.logo-flash,:focus-visible) img,
 #shams-info .nv-footer-logo img:active {
   transform:scale(1.05);
-  filter:drop-shadow(0 0 4px #ffcf40d9) drop-shadow(0 0 12px #eca908b8);
+  filter:drop-shadow(0 0 4px #ffcf40b8) drop-shadow(0 0 12px #eca9089c);
   transition-duration:0s;
 }
 
@@ -2667,6 +2667,7 @@ html[dir="rtl"] .footer-links a:hover {
   #shams-info .nv-footer-logo:is(.logo-pressed,.logo-flash,:active)::before {
     content:"";position:absolute;pointer-events:none;z-index:-1;
     width:120px;height:120px;top:-22px;left:50%;transform:translateX(-50%);
+    opacity:.85;
     background:radial-gradient(circle closest-side,#ffcf40 56%,#ffc129b8 64%,#eca90855 74%,transparent 100%);
   }
   #shams-info .nv-footer-brand .nv-footer-logo:is(.logo-pressed,.logo-flash,:active) img {filter:none}
