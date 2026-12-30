@@ -2651,12 +2651,12 @@ html[dir="rtl"] .footer-links a:hover {
 @media (hover:hover) {
   #shams-info .nv-footer-logo img:hover {
     transform:scale(1.05);
-    filter:drop-shadow(0 18px 40px rgba(236,169,8,.55));
+    filter:drop-shadow(0 0 4px #ffcf40) drop-shadow(0 0 12px #eca908d9);
   }
 }
-#shams-info .nv-footer-logo:is(.logo-pressed,:focus-visible) img,
+#shams-info .nv-footer-logo:is(.logo-pressed,.logo-flash,:focus-visible) img,
 #shams-info .nv-footer-logo img:active {
   transform:scale(1.05);
-  filter:drop-shadow(0 18px 40px rgba(236,169,8,.55));
+  filter:drop-shadow(0 0 4px #ffcf40) drop-shadow(0 0 12px #eca908d9);
   transition-duration:0s;
 }
