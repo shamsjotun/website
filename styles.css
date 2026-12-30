@@ -2601,8 +2601,10 @@ html[dir="rtl"] .footer-links a:hover {
 .contact-social-bar .social-icon-btn i {color:#ffc33d}
 @media (min-width:941px) {
   #shams-info .nv-footer-social-icons-list .nv-footer-icons-row:first-child {margin-top:22px}
-  #shams-info .nv-footer-logo {gap:6px;margin-top:-6px}
-  #shams-info .nv-footer-logo img {width:94px;height:94px;border:none;box-shadow:none}
+  #shams-info .nv-footer-logo {gap:2px;margin-top:-16px}
+  #shams-info .nv-footer-phone-text {min-height:36px}
+  #shams-info .nv-footer-phone-row {padding-bottom:4px}
+  #shams-info .nv-footer-logo img {width:104px;height:104px;border:none;box-shadow:none}
 }
 
 #shams-info .nv-footer-tagline {margin-top:1.9em}
