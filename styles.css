@@ -7,6 +7,7 @@
   /* Specific Color Scheme Variables */
   --bg-color: #020b18;
   --primary-accent: #eca908;
+  --shams-gold: rgba(236,169,8,.55);
   --secondary-accent: #d32b1e;
   --text-main: #ffffff;
 
@@ -214,10 +215,10 @@ p {
   transition: var(--transition-smooth);
 }
 
-.logo:hover .header-company-logo {
-  transform: scale(1.08);
-  filter: drop-shadow(0 4px 10px rgba(236, 169, 8, 0.5));
+@media (hover:hover) {
+  .logo:hover .header-company-logo {transform:scale(1.05);filter:drop-shadow(0 3px 7px var(--shams-gold))}
 }
+.header-company-logo:is(:active,.glowing) {transform:scale(1.05);filter:drop-shadow(0 3px 7px var(--shams-gold));}
 
 .logo:hover {
   color: #ffffff;
@@ -339,10 +340,10 @@ p {
   transition: var(--transition-smooth);
 }
 
-.hero-company-logo:hover {
-  transform: scale(1.05);
-  filter: drop-shadow(0 18px 40px rgba(236, 169, 8, 0.55));
+@media (hover:hover) {
+  .hero-company-logo:hover {transform:scale(1.05);filter:drop-shadow(0 18px 40px var(--shams-gold))}
 }
+.hero-company-logo:is(:active,.glowing) {transform:scale(1.05);filter:drop-shadow(0 18px 40px var(--shams-gold));}
 
 .hero-tagline {
   display: inline-block;
@@ -623,7 +624,7 @@ p {
   transition: var(--transition-smooth);
 }
 
-.jotun-hero-logo:hover {
+.jotun-hero-logo:is(:hover,.glowing,:active) {
   transform: scale(1.05);
   filter: drop-shadow(0 18px 40px rgba(236, 169, 8, 0.55));
 }
@@ -2651,24 +2652,18 @@ html[dir="rtl"] .footer-links a:hover {
 @media (hover:hover) {
   #shams-info .nv-footer-logo img:hover {
     transform:scale(1.05);
-    filter:drop-shadow(0 0 4px #ffcf40b8) drop-shadow(0 0 12px #eca9089c);
+    filter:drop-shadow(0 6px 13px var(--shams-gold));
   }
 }
 #shams-info .nv-footer-logo:is(.logo-pressed,.logo-flash,:focus-visible) img,
 #shams-info .nv-footer-logo img:active {
   transform:scale(1.05);
-  filter:drop-shadow(0 0 4px #ffcf40b8) drop-shadow(0 0 12px #eca9089c);
-  transition-duration:0s;
+  filter:drop-shadow(0 6px 13px var(--shams-gold));
+  
 }
 
-/* Paint a separate halo on touch displays, independent of image filters. */
-@media (pointer:coarse), (max-width:768px) {
-  #shams-info .nv-footer-logo {position:relative;isolation:isolate;touch-action:manipulation}
-  #shams-info .nv-footer-logo:is(.logo-pressed,.logo-flash,:active)::before {
-    content:"";position:absolute;pointer-events:none;z-index:-1;
-    width:120px;height:120px;top:-22px;left:50%;transform:translateX(-50%);
-    opacity:.85;
-    background:radial-gradient(circle closest-side,#ffcf40 56%,#ffc129b8 64%,#eca90855 74%,transparent 100%);
-  }
-  #shams-info .nv-footer-brand .nv-footer-logo:is(.logo-pressed,.logo-flash,:active) img {filter:none}
+#shams-info .nv-footer-logo {touch-action:manipulation}
+#jotun-card .jotun-image-logo:is(:hover,:active,.glowing) {
+  transform:scale(1.05);
+  filter:drop-shadow(0 12px 27px var(--shams-gold));
 }

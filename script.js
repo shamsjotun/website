@@ -535,6 +535,26 @@ function setupCardAnimations() {
 
 // Shared public footer. Retain the original navigation if dialogs are unavailable.
 document.addEventListener('DOMContentLoaded', () => {
+  // Product cards can be replaced asynchronously after initial rendering.
+  const timers = new WeakMap();
+  function logoFeedback(event) {
+    const trigger = event.target.closest('a.logo, .hero-company-logo, .jotun-hero-logo, a.jotun-featured-placeholder');
+    if (!trigger) return;
+    const image = trigger.matches('img') ? trigger : trigger.querySelector('.header-company-logo, .jotun-image-logo');
+    if (!image) return;
+    clearTimeout(timers.get(image));
+    image.classList.toggle('glowing', event.type !== 'pointercancel');
+    timers.set(image, setTimeout(() => image.classList.remove('glowing'), 650));
+    if (event.type !== 'click' || !trigger.matches('a') || trigger.getAttribute('href') === '#' ||
+        event.defaultPrevented || event.button !== 0 || event.metaKey ||
+        event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    if (trigger.closest("#jotun-card")) event.stopPropagation();
+    setTimeout(() => location.assign(trigger.href), 650);
+  }
+  for (const type of ['pointerdown', 'pointercancel', 'click']) {
+    document.addEventListener(type, logoFeedback, true);
+  }
   const oldFooter = document.querySelector('footer.site-footer');
   if (!oldFooter || typeof HTMLDialogElement === 'undefined' ||
       !HTMLDialogElement.prototype.showModal) return;
@@ -632,7 +652,7 @@ document.addEventListener('DOMContentLoaded', () => {
     setTimeout(() => {
       homeLink.classList.remove("logo-flash");
       location.assign(homeLink.href);
-    }, matchMedia("(pointer: coarse)").matches ? 650 : 400);
+    }, 650);
   });
   oldFooter.replaceWith(info);
 });
