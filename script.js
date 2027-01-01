@@ -161,6 +161,11 @@ function addToCart(title, image, id, price = '---') {
   openCart();
 }
 
+window.addEventListener('popstate',e=>{
+  if(e.state?.shamsCart)openCart(true);
+  else closeCart(true);
+});
+window.addEventListener('pageshow',()=>{if(history.state?.shamsCart)openCart(true)});
 function removeFromCart(id) {
   let cart = getCart();
   cart = cart.filter(item => item.id !== id);
@@ -185,23 +190,33 @@ function clearCart() {
   saveCart([]);
 }
 
-function openCart() {
+let cartOrigin=null;
+function openCart(fromHistory=false) {
   const drawer = document.getElementById('shams-cart-drawer');
   const overlay = document.getElementById('shams-cart-overlay');
   if (drawer && overlay) {
+    if(cartOrigin)return;
+    cartOrigin={y:scrollY,focus:document.activeElement};
+    if(fromHistory!==true)history.pushState({shamsCart:true},'',location.href);
     drawer.classList.add('is-open');
     overlay.classList.add('is-visible');
     document.body.style.overflow = 'hidden';
   }
 }
 
-function closeCart() {
+function closeCart(fromHistory=false) {
+  if(!cartOrigin)return;
+  const origin=cartOrigin;
+  cartOrigin=null;
+  if(!fromHistory&&history.state?.shamsCart)history.back();
   const drawer = document.getElementById('shams-cart-drawer');
   const overlay = document.getElementById('shams-cart-overlay');
   if (drawer && overlay) {
     drawer.classList.remove('is-open');
     overlay.classList.remove('is-visible');
     document.body.style.overflow = '';
+    origin.focus?.focus({preventScroll:true});
+    window.scrollTo({top:origin.y,behavior:'instant'});
   }
 }
 
@@ -273,7 +288,7 @@ function renderCartUI() {
           <div class="cart-item-title" title="${item.title}">${item.title}</div>
           <div class="cart-item-price-row">
             <span>السعر:</span>
-            <span class="product-price-box" style="min-width: 50px; padding: 0.15rem 0.6rem; font-size: 0.8rem;">${item.price || '---'}</span>
+            <span class="product-price-box" style="min-width: 50px; padding: 0.15rem 0.6rem; font-size: 0.8rem;">${item.price && item.price !== '---' ? item.price : 'استعلم عن السعر'}</span>
           </div>
           <div class="cart-item-qty-row">
             <button type="button" class="qty-btn" onclick="updateCartQty('${item.id}', 1)" aria-label="زيادة الكمية">+</button>
@@ -360,23 +375,27 @@ function getCurrentPageKey() {
   return filename;
 }
 
+// Generated from the reviewed card snapshot. Never cache a quoted price here.
+const reviewSnapshot = [{"id":"home-jotun","page":"index","grid":"main","order":1,"title":"يوتن | Jotun","desc":"الرائد العالمي في حلول الدهانات والتصميمات الابتكارية.","image":"assets/jotun-logo.png","type":"navigation","link":"jotun.html","linkText":"عرض التفاصيل ←","hasPrice":false,"price":"---","canAddToCart":false},{"id":"home-decorations","page":"index","grid":"main","order":2,"title":"ديكورات","desc":"دهانات ديكورية فنية وتأثيرات ملمسية ساحرة تمنح المساحات والجدران لمسات استثنائية من الفخامة المعمارية.","image":"assets/decorations.png","type":"navigation","link":"decorations.html","linkText":"عرض التفاصيل ←","hasPrice":false,"price":"---","canAddToCart":false},{"id":"home-plastics","page":"index","grid":"main","order":3,"title":"بلاستيكات","desc":"دهانات بلاستيكية داخلية فاخرة بقوة تغطية عالية وثبات ألوان استثنائي، متوفرة بدرجات مطفية ولامعة سهلة التنظيف.","image":"assets/file_0000000097b88210b4846053bc7990f9-------2-1794616333301.png","type":"navigation","link":"plastics.html","linkText":"عرض التفاصيل ←","hasPrice":false,"price":"---","canAddToCart":false},{"id":"home-lacquers","page":"index","grid":"main","order":4,"title":"لاكيهات","desc":"دهانات لاكيهات زيتية وسينثتيك عالية اللمعان والمتانة لحماية وتجميل الأبواب والأسطح الخشبية والمعدنية.","image":"assets/file_00000000dc888210bb1e556ee90c43cf-------1794616750984.png","type":"navigation","link":"lacquers.html","linkText":"عرض التفاصيل ←","hasPrice":false,"price":"---","canAddToCart":false},{"id":"home-primers","page":"index","grid":"main","order":5,"title":"تأسيسات","desc":"دهانات وأساسات متطورة لتجهيز وسد الجدران والأسطح قبل الطلاء لضمان أقصى درجات الثبات والمتانة.","image":"assets/file_00000000286882108d13134479db0b45-1794618649015.png","type":"navigation","link":"primers.html","linkText":"عرض التفاصيل ←","hasPrice":false,"price":"---","canAddToCart":false},{"id":"dec-wood-alt","page":"decorations","grid":"top","order":1,"title":"بديل خشب","desc":"شرائح وتكسيات بديل الخشب الفاخرة المقاومة للماء والرطوبة لإضافة لمسة دفء وعصرنة معمارية بالجدران.","image":"assets/wood-alt.png","type":"navigation","link":"wood-alternatives.html","linkText":"عرض التفاصيل ←","hasPrice":false,"price":"---","canAddToCart":false},{"id":"dec-marble-alt","page":"decorations","grid":"top","order":2,"title":"بديل رخام","desc":"ألواح وتكسيات بديل الرخام عالية اللمعان والمقاومة للخدش والحرارة لمنح المساحات مظهر الرخام الطبيعي الفاخر.","image":"assets/marble-alt.png","type":"navigation","link":"marble-alternatives.html","linkText":"عرض التفاصيل ←","hasPrice":false,"price":"---","canAddToCart":false},{"id":"dec-chipboard","page":"decorations","grid":"top","order":3,"title":"شيبورد","desc":"ألواح شيبورد ديكورية مضغوطة عالية الجودة لخلفيات الشاشات والديكورات الخشبية المعاصرة.","image":"assets/chipboard.png","type":"navigation","link":"chipboard.html","linkText":"عرض التفاصيل ←","hasPrice":false,"price":"---","canAddToCart":false},{"id":"dec-foutec","page":"decorations","grid":"bottom","order":4,"title":"فيوتيك","desc":"بانوهات وإطارات فيوتيك ديكورية خفيفة الوزن وعالية الدقة للكرانيش والأسقف والاطارات الجدارية.","image":"assets/foutec-main.png","type":"navigation","link":"foutec.html","linkText":"عرض التفاصيل ←","hasPrice":false,"price":"---","canAddToCart":false},{"id":"dec-wallpaper-3d","page":"decorations","grid":"bottom","order":5,"title":"ورق ثري دي","desc":"ورق حائط ثلاثي الأبعاد بتصاميم مجسمة فاخرة تمنح الغرف والمساحات عمقاً بصرياً وبُعداً جمالياً استثنائياً.","image":"assets/wallpaper-3d-main.png","type":"navigation","link":"wallpaper-3d.html","linkText":"عرض التفاصيل ←","hasPrice":false,"price":"---","canAddToCart":false},{"id":"dec-malaysian-gypsum","page":"decorations","grid":"bottom","order":6,"title":"جبس ماليزي","desc":"ألواح وكرانيش جبس ماليزي فاخر عالي الصلابة والنقاء لتصاميم الأسقف والجدران الكلاسيكية والمعاصرة.","image":"assets/malaysian-gypsum.png","type":"navigation","link":"malaysian-gypsum.html","linkText":"عرض التفاصيل ←","hasPrice":false,"price":"---","canAddToCart":false},{"id":"dec-foam-tiles","page":"decorations","grid":"bottom","order":7,"title":"بلاطات فوم","desc":"بلاطات فوم حائطية ذاتية التركيب بتصاميم بارزة متميزة وعازلة للصوت والحرارة وسهلة التنظيف.","image":"assets/foam-tiles.png","type":"navigation","link":"index.html#contact","linkText":"تواصل مع المعرض","hasPrice":false,"price":"---","canAddToCart":false},{"id":"wood-alt-17cm","page":"wood-alternatives","grid":"main","order":1,"title":"بديل خشب عرض 17 سم","desc":"مثال من صفحة 2 • MDW-301 | PVC | عرض 17 سم وارتفاع 280 سم. اذكر الكود عند طلب السعر.","image":"assets/wood-17cm.png","type":"product","link":"https://drive.google.com/file/d/1eHqcPHr5iRfkGZ-MdXXKY7A2UDsyf5kW/view?usp=drive_link","linkText":"كتالوج عرض 17 سم","hasPrice":true,"price":"استعلم عن السعر","canAddToCart":true},{"id":"wood-alt-20cm","page":"wood-alternatives","grid":"main","order":2,"title":"بديل خشب عرض 20 سم","desc":"مثال من صفحة 2 • MDW-201 | بديل خشب بلاستيك بعرض 20 سم. اسأل عن طول اللوح.","image":"assets/wood-20cm.png","type":"product","link":"https://drive.google.com/file/d/1J7l89A3WjMzYboGnFMRhpgSEBLV_RAWp/view?usp=drive_link","linkText":"كتالوج عرض 20 سم","hasPrice":true,"price":"استعلم عن السعر","canAddToCart":true},{"id":"marble-alt-resin","page":"marble-alternatives","grid":"main","order":1,"title":"بديل رخام ريزين","desc":"من أمثلة الملف 508 و510. تأكد من نوع الخامة قبل الاختيار.","image":"assets/marble-resin.png","type":"product","link":"https://drive.google.com/file/d/1bE8K1V67PoDEyxG5wCVs-jFwSfsBoQ1O/view?usp=drive_link","linkText":"ملف عينات الرخام","hasPrice":true,"price":"استعلم عن السعر","canAddToCart":true},{"id":"marble-alt-standard","page":"marble-alternatives","grid":"main","order":2,"title":"بديل رخام","desc":"تصفح نقوش بديل الرخام واذكر كود النقشة عند الاستفسار.","image":"assets/marble-standard.png","type":"product","link":"https://drive.google.com/file/d/1u3uPWEOmHjbCy_cxecsZ3XsMNRnKwncY/view?usp=drive_link","linkText":"كتالوج Bayer Plus","hasPrice":true,"price":"استعلم عن السعر","canAddToCart":true},{"id":"foutec-standard","page":"foutec","grid":"main","order":1,"title":"فيوتك","desc":"ملف كرانيش وإطارات. تطابق العلامة مع اسم الكارت قيد المراجعة.","image":"assets/foutec.png","type":"product","link":"https://drive.google.com/file/d/1TjdOZVMB0Aj3o74Qj-UvOdG-rgxQiF-1/view?usp=drive_link","linkText":"عرض ملف NEW TECH","hasPrice":true,"price":"استعلم عن السعر","canAddToCart":true},{"id":"foutec-beautec","page":"foutec","grid":"main","order":2,"title":"بيوتك","desc":"إطارات زخرفية من ملف بيوتك 2021. تأكد من توافر الكود قبل الاختيار.","image":"assets/beautec.png","type":"product","link":"https://drive.google.com/file/d/13NLRiC40ajlrX0r9xFM3O_0msM074qUc/view?usp=drive_link","linkText":"ملف إطارات بيوتك","hasPrice":true,"price":"استعلم عن السعر","canAddToCart":true},{"id":"chipboard-main","page":"chipboard","grid":"main","order":1,"title":"شيبورد","desc":"من أمثلة الملف 1071 و1010. اطلب تأكيد المقاس والسماكة لكل كود.","image":"assets/chipboard-catalog.png","type":"product","link":"https://drive.google.com/file/d/1Ws8VYPzMVruH9PDoujdGHmZ2Kfszudi0/view?usp=drive_link","linkText":"ملف عينات الشيبورد","hasPrice":true,"price":"استعلم عن السعر","canAddToCart":true},{"id":"wallpaper-3d-main","page":"wallpaper-3d","grid":"main","order":1,"title":"ورق ثري دي","desc":"كتالوج ورق حائط مطبوع. تأكد من نوع التصميم المطلوب وتوافره.","image":"assets/wallpaper-3d.png","type":"product","link":"https://drive.google.com/file/d/13UxWbGVMN7yZkNtTS794HVJslWAHRlb7/view?usp=drive_link","linkText":"ورق حائط الرمادي 2024","hasPrice":true,"price":"استعلم عن السعر","canAddToCart":true},{"id":"gypsum-malaysian-main","page":"malaysian-gypsum","grid":"main","order":1,"title":"جبس ماليزي","desc":"مثالان من الصفحتين 1 و2 • M120 وM118. عرض 17 سم وطول 2.5 م لكل منهما.","image":"assets/malaysian-gypsum.png","type":"product","link":"https://drive.google.com/file/d/1XeLz1HKBbCZU9lFPn4GynNnSndMGNuFx/view?usp=drive_link","linkText":"كتالوج GRP ماليزي","hasPrice":true,"price":"استعلم عن السعر","canAddToCart":true},{"id":"plastics-matte","page":"plastics","grid":"main","order":1,"title":"بلاستيك مط","desc":"دهان بلاستيكي داخلي مطفي فاخر يمنح الجدران مظهراً مخملياً راقياً وبدون أي انعكاسات ضوئية.","image":"assets/plastic-matte.png","type":"navigation","link":"index.html#contact","linkText":"تواصل مع المعرض","hasPrice":false,"price":"---","canAddToCart":false},{"id":"plastics-finishing","page":"plastics","grid":"main","order":2,"title":"بلاستيك تشطيب","desc":"دهان تشطيب بلاستيكي متطور للطبقات النهائية يمنح الأسطح حماية فائقة ولوناً غنياً يدوم طويلاً.","image":"assets/plastic-finishing.png","type":"navigation","link":"index.html#contact","linkText":"تواصل مع المعرض","hasPrice":false,"price":"---","canAddToCart":false},{"id":"lacquers-matte","page":"lacquers","grid":"main","order":1,"title":"لاكيه مطفي","desc":"دهان لاكيه زيتي مطفي فاخر للأبواب والأسطح الخشبية والمعدنية يمنح ملمساً حَريرياً بدون لمعة.","image":"assets/lacquer-matte.png","type":"navigation","link":"index.html#contact","linkText":"تواصل مع المعرض","hasPrice":false,"price":"---","canAddToCart":false},{"id":"lacquers-glossy","page":"lacquers","grid":"main","order":2,"title":"لاكيه لامع","desc":"دهان لاكيه زيتي عالي اللمعان والصلابة يمنح الأسطح والأبواب الخشبية والمعدنية بريقاً براقاً وحماية متكاملة.","image":"assets/lacquer-glossy.png","type":"navigation","link":"index.html#contact","linkText":"تواصل مع المعرض","hasPrice":false,"price":"---","canAddToCart":false},{"id":"primers-primer","page":"primers","grid":"main","order":1,"title":"برايمر","desc":"طلاء أساسي أولي عالي الجودة لتقوية وتجهيز الجدران وزيادة قوة التصاق طبقات الدهان النهائية.","image":"assets/primer.png","type":"navigation","link":"index.html#contact","linkText":"تواصل مع المعرض","hasPrice":false,"price":"---","canAddToCart":false},{"id":"primers-putty","page":"primers","grid":"main","order":2,"title":"معجون","desc":"معجون فاخر لتنظيم وتنعيم الأسطح والجدران ومعالجة الشقوق لضمان ملمس ناعم واستواء تام قبل الدهان.","image":"assets/putty.png","type":"navigation","link":"index.html#contact","linkText":"تواصل مع المعرض","hasPrice":false,"price":"---","canAddToCart":false},{"id":"primers-glue","page":"primers","grid":"main","order":3,"title":"غراء","desc":"غراء ومواد لاصقة فائقة القوة لتثبيت البلاط وورق الجدران ومواد التكسية المختلفة بدقة ومتانة.","image":"assets/glue.png","type":"navigation","link":"index.html#contact","linkText":"تواصل مع المعرض","hasPrice":false,"price":"---","canAddToCart":false},{"id":"primers-sandpaper","page":"primers","grid":"main","order":4,"title":"صنفرة","desc":"أوراق وأدوات صنفرة احترافية لتسوية وتجهيز المعجون والأسطح للوصول لنعومة ملساء مثالية قبل الدهان.","image":"assets/sandpaper.png","type":"navigation","link":"index.html#contact","linkText":"تواصل مع المعرض","hasPrice":false,"price":"---","canAddToCart":false},{"id":"jotun-interior","page":"jotun","grid":"main","order":1,"title":"دهانات داخلية","desc":"مجموعة الدهانات الداخلية الفاخرة من يوتن التي تمنح غرفك لمسات جمالية وألواناً دافئة تدوم طويلاً.","image":"assets/interior-paints.png","type":"navigation","link":"jotun-interior.html","linkText":"عرض التفاصيل ←","hasPrice":false,"price":"---","canAddToCart":false},{"id":"jotun-exterior","page":"jotun","grid":"main","order":2,"title":"دهانات خارجية","desc":"مجموعة دهانات يوتن الخارجية للواجهات. شوف تفاصيل المجموعة وألوان الواجهات، واسأل المعرض عن النوع المناسب لحالة السطح.","image":"assets/exterior-paints.png","type":"navigation","link":"jotashield.html","linkText":"عرض التفاصيل ←","hasPrice":false,"price":"---","canAddToCart":false},{"id":"jotun-int-family","page":"jotun-interior","grid":"main","order":1,"title":"عائلة جوتن","desc":"تعرّف على خيارات دهانات فينوماستيك الداخلية وتشطيباتها بالتواصل مع المعرض عبر واتساب.","image":"assets/interior-paints.png","type":"navigation","link":"https://wa.me/201017088288?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D9%88%D8%AF%20%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%20%D8%AF%D9%87%D8%A7%D9%86%D8%A7%D8%AA%20%D8%B9%D8%A7%D8%A6%D9%84%D8%A9%20%D8%AC%D9%88%D8%AA%D9%86%20%D8%A7%D9%84%D8%AF%D8%A7%D8%AE%D9%84%D9%8A%D8%A9%20(%D9%81%D9%8A%D9%86%D9%88%D9%85%D8%A7%D8%B3%D8%AA%D9%8A%D9%83)%20%D9%84%D8%AF%D9%89%20%D8%B4%D8%B1%D9%83%D8%A9%20%D8%A7%D9%84%D8%B4%D9%85%D8%B3%20%D9%84%D9%84%D8%AF%D9%87%D8%A7%D9%86%D8%A7%D8%AA%20%D9%88%D8%A7%D9%84%D8%AF%D9%8A%D9%83%D9%88%D8%B1.","linkText":"استفسر على واتساب","hasPrice":false,"price":"---","canAddToCart":false},{"id":"jotun-int-durosan","page":"jotun-interior","grid":"main","order":2,"title":"عائلة دروسان","desc":"تعرّف على خيارات دروسان الداخلية وتشطيباتها بالتواصل مع المعرض عبر واتساب.","image":"assets/interior-paints.png","type":"navigation","link":"https://wa.me/201017088288?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D9%88%D8%AF%20%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%20%D8%AF%D9%87%D8%A7%D9%86%D8%A7%D8%AA%20%D8%AF%D8%B1%D9%88%D8%B3%D8%A7%D9%86%20%D8%A7%D9%84%D8%AF%D8%A7%D8%AE%D9%84%D9%8A%D8%A9%20%D9%84%D8%AF%D9%89%20%D8%B4%D8%B1%D9%83%D8%A9%20%D8%A7%D9%84%D8%B4%D9%85%D8%B3%20%D9%84%D9%84%D8%AF%D9%87%D8%A7%D9%86%D8%A7%D8%AA%20%D9%88%D8%A7%D9%84%D8%AF%D9%8A%D9%83%D9%88%D8%B1.","linkText":"استفسر على واتساب","hasPrice":false,"price":"---","canAddToCart":false},{"id":"jotun-int-lady","page":"jotun-interior","grid":"main","order":3,"title":"عائلة ليدي","desc":"دهانات ديكورية داخلية من عائلة ليدي.","image":"assets/lady-design-paints-web.webp","type":"navigation","link":"index.html#contact","linkText":"تواصل مع المعرض","hasPrice":false,"price":"---","canAddToCart":false}];
 async function loadDynamicCards() {
   const pageKey = getCurrentPageKey();
-
+  const fallback = reviewSnapshot.filter(c => c.page === pageKey);
+  if (!fallback.length) return;
+  let selected = fallback;
   try {
-    const res = await fetch('data/cards.json', { cache: 'no-cache' });
-    if (!res.ok) return;
-
-    const cards = await res.json();
-    if (!Array.isArray(cards)) return;
-
-    const pageCards = cards.filter(c => c.page === pageKey);
-    if (!pageCards.length) return;
-
-    renderPageDynamicCards(pageKey, pageCards);
-  } catch (err) {
-    // Graceful offline fallback: static HTML cards remain untouched
-    console.debug('Dynamic cards offline or local fallback:', err);
+    const res = await fetch('data/cards.json', {cache:'no-cache',signal:AbortSignal.timeout(5000)});
+    if (!res.ok) throw Error('Missing cards');
+    const rows = (await res.json()).filter(c => c.page === pageKey);
+    if (rows.length === fallback.length && fallback.every(c => rows.some(row =>
+      row.id === c.id && row.title && row.image && row.link === c.link))) selected = rows;
+  } catch {
+    // Keep the complete set when the network fails.
+  }
+  renderPageDynamicCards(pageKey,selected);
+  const targetCard=document.getElementById(location.hash.slice(1));
+  if(targetCard?.matches("[data-nova-card]")){
+    const reveal=()=>requestAnimationFrame(()=>targetCard.scrollIntoView({block:"start",behavior:"instant"}));
+    if(document.readyState==="complete")reveal();else window.addEventListener("load",reveal,{once:true});
   }
 }
 
@@ -402,37 +421,14 @@ function renderPageDynamicCards(pageKey, cards) {
   // General pages with a single product-grid
   const grid = document.querySelector('.product-grid');
   if (grid) {
-    // Keep this routing rule limited to the Jotashield pilot.
-    const pilot = pageKey === 'jotun' ? grid.querySelector('[data-jotashield-pilot]') : null;
-    const exterior = pilot && cards.find(card => card.id === 'jotun-exterior');
-    if (exterior) {
-      const link = pilot.querySelector('a');
-      const label = link.querySelector('[data-jotashield-label]');
-      if (exterior.link === 'jotashield.html') {
-        link.setAttribute('href', exterior.link);
-      } else {
-        const inquiry = new URL('https://wa.me/201017088288');
-        inquiry.searchParams.set('text', 'السلام عليكم، بسأل عن دهانات جوتاشيلد للواجهات والسعر والتوفر.');
-        link.href = inquiry.href;
-        link.target = '_blank';
-        link.rel = 'noopener';
-        link.querySelector('p').textContent = 'اسأل المعرض عن النوع المناسب لواجهتك والسعر والتوفر.';
-        label.textContent = 'استفسر على واتساب ←';
-      }
-      grid.innerHTML = cards.map((c, i) => c === exterior
-        ? '<template data-jotashield-slot></template>'
-        : buildCardHTML(c, i)).join('');
-      grid.querySelector('[data-jotashield-slot]').replaceWith(pilot);
-    } else {
-      grid.innerHTML = cards.map((c, i) => buildCardHTML(c, i)).join('');
-    }
+    grid.innerHTML = cards.map((c,i)=>buildCardHTML(c,i)).join('');
     setupCardAnimations();
   }
 }
 
 function buildCardHTML(card, index) {
   const hasLink = !!card.link && card.link !== '#';
-  const clickAttr = hasLink ? `onclick="window.location.href='${card.link}'"` : '';
+  const clickAttr = hasLink ? `onclick="if(!event.target.closest('a,button'))window.location.href='${card.link}'"` : '';
   const cursorStyle = hasLink ? '' : 'style="cursor: default;"';
   const isJotunHome = card.id === 'home-jotun';
 
@@ -460,6 +456,7 @@ function buildCardHTML(card, index) {
     `;
   }
 
+  if(isJotunHome) imageMarkup='<div class="product-image-container"><a href="jotun.html" style="background:linear-gradient(160deg,#194467,#031328)"><img alt="يوتن" src="assets/jotun-card-mobile-web.webp" style="position:absolute;top:7%;right:9%;width:82%;height:42%;object-fit:contain"></a></div>';
   const safeTitle = (card.title || '').replace(/'/g, "\\'");
   const safeImg = (card.image || '').replace(/'/g, "\\'");
   const safeId = (card.id || '').replace(/'/g, "\\'");
@@ -471,41 +468,66 @@ function buildCardHTML(card, index) {
        </button>`
     : '';
 
-  const priceBox = card.hasPrice
-    ? `<span class="product-price-box" ${card.canAddToCart ? `onclick="event.stopPropagation(); addToCart('${safeTitle}', '${safeImg}', '${safeId}', '${safePrice}')" style="cursor: pointer;" title="أضف للسلة"` : ''}>${card.price || '---'}</span>`
-    : '';
-
-  const linkBtn = hasLink
-    ? `<a href="${card.link}" class="btn btn-text">${card.linkText || 'عرض التفاصيل ←'}</a>`
-    : '';
-
-  let footerMarkup = '';
-  if (card.hasPrice || card.canAddToCart || hasLink) {
-    footerMarkup = `
-      <div class="product-footer">
-        ${priceBox}
-        <div class="product-footer-actions">
-          ${cartBtn}
-          ${linkBtn}
-        </div>
-      </div>
-    `;
+  const inquiry = 'https://wa.me/201017088288?text=' + encodeURIComponent('السلام عليكم، أستفسر عن سعر وتوفر ' + card.title + ' ووحدة البيع.');
+  const sku=card.type==='product', leaf=card.link==='index.html#contact'||card.link.includes('wa.me/');
+  const kind=card.page==='index'?'cover':sku?'sku':'side';
+  const ask='<a class="gold" target="_blank" rel="noopener" href="'+inquiry+'">استعلم عن السعر</a>';
+  const contact='<a class="gold" href="index.html#contact">تواصل</a>';
+  const choices='';
+  const detail='<a class="quiet" href="'+card.link+'">'+(card.link.includes('wa.me')?'استفسر على واتساب':'عرض التفاصيل ←')+'</a>';
+  const actions=sku?'<a class="quiet pdf" target="_blank" rel="noopener" href="'+card.link+'">استعرض الأشكال ←</a><div class="pair">'+ask+cartBtn+'</div>':leaf?'<button class="quiet" type="button" aria-haspopup="dialog">عرض التفاصيل ←</button>':detail;
+  const footerMarkup='<div class="controls">'+actions+'</div>';
+  if(leaf&&!document.getElementById('info-'+card.id)){
+    const dlg=document.createElement('dialog');dlg.id='info-'+card.id;dlg.className='leaf-info';dlg.setAttribute('aria-label',card.title);
+    dlg.innerHTML='<form method="dialog"><button aria-label="إغلاق">×</button></form><img src="'+webImage(card.image)+'" alt=""><h2></h2><p></p>'+choices;
+    dlg.querySelector('h2').textContent=card.title;
+    dlg.querySelector('p').textContent=card.id==='dec-foam-tiles'?'بلاطات حائط بتصميم بارز. ابعت مقاس الحائط وصورة للسطح عشان نساعدك تختار الشكل والكمية المناسبة.':card.desc;
+    document.body.append(dlg);
   }
+  const summaries={
+   'home-jotun':'اكتشف دهانات يوتن للحوائط الداخلية والواجهات، واختار المجموعة المناسبة لمساحتك.',
+   'home-decorations':'من بديل الخشب والرخام لورق الحائط، استكشف خامات تضيف طابعك الخاص لكل ركن.',
+   'home-plastics':'اختار دهانات الحوائط الداخلية حسب التشطيب، من المظهر المط لخيارات التشطيب المختلفة.',
+   'home-lacquers':'قارن بين اللاكيه المطفي واللامع، واختار المظهر المناسب للأبواب والأسطح الخشبية.',
+   'home-primers':'جهّز السطح قبل الدهان. استكشف البرايمر والمعجون والغراء والصنفرة لكل مرحلة.',
+   'wood-alt-17cm':'نموذج MDW-301 من PVC بارتفاع 280 سم.',
+   'wood-alt-20cm':'نموذج MDW-201 من البلاستيك. اسأل عن طول اللوح.',
+   'marble-alt-resin':'شاهد النقشتين 508 و510 وتأكد من نوع الخامة.',
+   'marble-alt-standard':'اختار النقشة واذكر كودها عند طلب السعر.',
+   'foutec-standard':'كتالوج NEW TECH. تأكد من مطابقة العلامة.',
+   'foutec-beautec':'إطارات بيوتك 2021. اسأل عن توافر الكود.',
+   'chipboard-main':'شاهد 1071 و1010 واسأل عن المقاس والسماكة.',
+   'wallpaper-3d-main':'ورق حائط مطبوع. اختار نقشتك وتأكد من توافرها.',
+   'gypsum-malaysian-main':'M120 وM118 بعرض 17 سم وطول 2.5 متر.',
+   'jotun-interior':'تعرّف على عائلات دهانات يوتن الداخلية، واختار التشطيب المناسب لحوائط بيتك.',
+   'jotun-exterior':'استكشف دهانات جوتاشيلد الخارجية واختار ما يناسب حالة الواجهة.',
+   'jotun-int-lady':'اكتشف دهانات ليدي الديكورية للحوائط الداخلية واسأل عن التشطيبات المتاحة.',
 
+   'dec-wood-alt':'شرائح بتأثير الخشب لتكسية الحوائط وخلفيات الشاشات. قارن بين عرض 17 و20 سم.',
+   'dec-marble-alt':'ألواح بتأثير الرخام للجدران الداخلية. استعرض العروق والألوان في كتالوجات المجموعة.',
+   'dec-chipboard':'ألواح ديكورية بتشطيبات خشبية لخلفيات الشاشات. اختار النقشة المناسبة لمساحتك.',
+   'dec-foutec':'إطارات وبانوهات لتقسيم الحوائط وإبراز التفاصيل. قارن أشكال القطاعات المتاحة.',
+   'dec-wallpaper-3d':'ورق حائط مطبوع بنقوش متنوعة. استعرض التصميمات واسأل عن مقاس كل تصميم.',
+   'dec-malaysian-gypsum':'كرانيش وزخارف لتشطيب الأسقف والجدران. راجع أشكال القطاعات ومقاساتها.',
+   'dec-foam-tiles':'بلاطات فوم بارزة لتجديد الحوائط الداخلية. اسأل عن المقاسات والأشكال المناسبة.'
+  };
+  const copy=(summaries[card.id]||card.desc||'').trim().replace(/ +([^ ]+)$/,' $1');
+  const dest=leaf?'#info-'+card.id:card.link;
+  if(leaf) imageMarkup=imageMarkup.replace(card.link,dest);
   const articleId = isJotunHome ? 'id="jotun-card"' : (card.id === 'home-decorations' ? 'id="other-companies"' : `id="${card.id}"`);
 
   return `
-    <article class="product-card" ${articleId} ${clickAttr} ${cursorStyle}>
+    <article class="product-card" data-kind="${kind}" data-nova-card="${card.id}" ${articleId} ${leaf?"":clickAttr} ${cursorStyle}>
       ${imageMarkup}
       <div class="product-info ${isJotunHome ? 'jotun-product-info' : ''}">
         ${isJotunHome ? '<div class="jotun-card-details">' : ''}
           <h3 class="product-title ${isJotunHome ? 'jotun-title' : ''}">
-            ${hasLink ? `<a href="${card.link}" style="color: inherit; text-decoration: none;">` : ''}
+            ${hasLink ? `<a href="${dest}" style="color: inherit; text-decoration: none;">` : ''}
               ${card.title}
             ${hasLink ? `</a>` : ''}
           </h3>
           <p class="product-desc ${isJotunHome ? 'jotun-desc' : ''}">
-            ${card.desc || ''}
+            ${copy}
           </p>
         ${isJotunHome ? '</div>' : ''}
         ${footerMarkup}
@@ -573,11 +595,11 @@ document.addEventListener('DOMContentLoaded', () => {
       <div class="nv-footer-links-group">
         <h4 class="nv-footer-heading">المجموعات</h4>
         <ul class="nv-footer-links">
-          <li><a href="jotun.html" data-testid="footer-link-jotun">منتجات يوتن</a></li>
-          <li><a href="decorations.html" data-testid="footer-link-decorations">الديكورات</a></li>
-          <li><a href="plastics.html" data-testid="footer-link-plastics">البلاستيكات</a></li>
-          <li><a href="lacquers.html" data-testid="footer-link-lacquers">اللاكيهات</a></li>
-          <li><a href="primers.html" data-testid="footer-link-primers">التأسيسات</a></li>
+          <li><a href="jotun.html" data-testid="footer-link-jotun">يوتن | Jotun</a></li>
+          <li><a href="decorations.html" data-testid="footer-link-decorations">ديكورات</a></li>
+          <li><a href="plastics.html" data-testid="footer-link-plastics">بلاستيكات</a></li>
+          <li><a href="lacquers.html" data-testid="footer-link-lacquers">لاكيهات</a></li>
+          <li><a href="primers.html" data-testid="footer-link-primers">تأسيسات</a></li>
         </ul>
       </div>
 
@@ -656,3 +678,56 @@ document.addEventListener('DOMContentLoaded', () => {
   });
   oldFooter.replaceWith(info);
 });
+
+const finder=document.querySelector('#browse input');
+if(finder){
+ const norm=s=>s.toLowerCase().replace(/[أإآ]/g,'ا').replace(/ال|\s/g,'').replace(/[٠-٩]/g,x=>'٠١٢٣٤٥٦٧٨٩'.indexOf(x));
+ function findCards(){
+ const q=norm(finder.value),box=document.getElementById('matches');
+ const hits=q?reviewSnapshot.filter(c=>norm(c.title+' '+c.desc).includes(q)):[];
+ box.innerHTML=hits.map(c=>'<a href="'+(c.id==='dec-foam-tiles'?'decorations.html#dec-foam-tiles':c.type==='product'?c.page+'.html#'+c.id:c.link)+'">'+c.title+' ←</a>').join('')||(q?'جرّب اسم الخامة من غير المقاس':'')
+ }
+ finder.oninput=findCards;window.addEventListener('pageshow',findCards)
+}
+
+document.addEventListener('click',e=>{
+ const card=e.target.closest('[data-nova-card]');
+ const dialog=card&&document.getElementById('info-'+card.dataset.novaCard);
+ if(dialog){e.preventDefault();dialog.showModal()}
+})
+function alignContact(){
+ const row=document.querySelector('#contact .contact-header-top-row'), logo=document.querySelector('.nv-footer-logo img');
+ if(!row||!logo||!document.querySelector('#browse'))return;
+ const block=row.closest('#contact');
+ block.style.removeProperty('padding-bottom');row.parentElement.style.removeProperty('margin-bottom');
+ if(location.hash!=='#contact')return;
+ const offset=Math.max(8,document.querySelector('.site-header').getBoundingClientRect().bottom+6);
+ const height=window.visualViewport?.height||innerHeight;
+ const gap=height-offset-3-(logo.getBoundingClientRect().bottom-row.getBoundingClientRect().top);
+ const pad=parseFloat(getComputedStyle(block).paddingBottom)+gap;
+ block.style.paddingBottom=Math.max(6,pad)+'px';
+ if(pad<6) row.parentElement.style.marginBottom=Math.max(0,parseFloat(getComputedStyle(row.parentElement).marginBottom)+pad-6)+'px';
+ window.scrollBy({top:row.getBoundingClientRect().top-offset,behavior:'instant'});
+}
+window.addEventListener('load',()=>document.fonts.ready.then(()=>requestAnimationFrame(alignContact)));
+window.addEventListener('hashchange',alignContact);
+window.visualViewport?.addEventListener('resize',()=>{
+ const row=document.querySelector('#contact .contact-header-top-row');
+ if(location.hash==='#contact'&&row&&Math.abs(row.getBoundingClientRect().top-document.querySelector('.site-header').getBoundingClientRect().bottom)<35)requestAnimationFrame(alignContact);
+});
+
+// A single pair of actions after the last group of cards on each page.
+function sectionActions(){
+ const page=getCurrentPageKey();
+ if(page==='index'||page==='jotashield'||reviewSnapshot.some(c=>c.page===page&&c.type==='product'))return;
+ const group=[...document.querySelectorAll('.product-grid, .jotashield-feature')].at(-1);
+ if(!group||document.getElementById('section-actions'))return;
+ const title=page==='index'?'أقسام المعرض':reviewSnapshot.find(c=>c.link===page+'.html')?.title;
+ if(!title)return;
+ const actions=document.createElement('div');
+ actions.id='section-actions';actions.className='pair';
+ actions.innerHTML='<a target="_blank" rel="noopener">استعلم</a><a href="index.html#contact">تواصل</a>';
+ actions.firstElementChild.href='https://wa.me/201017088288?text='+encodeURIComponent('السلام عليكم، عندي استفسار عن '+title+'.');
+ group.after(actions)
+}
+document.addEventListener('DOMContentLoaded',sectionActions);

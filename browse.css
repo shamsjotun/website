@@ -1,0 +1,81 @@
+#browse{max-width:740px;margin:0 auto 26px;text-align:center}
+#browse h2{font-size:1.7rem;color:#ffcb55;margin-bottom:14px}
+#browse input{width:100%;border-radius:16px;padding:13px 18px;font:inherit;background:#fffaf0;color:#102339;border:none}
+#browse nav{display:flex;justify-content:center;gap:6px;flex-wrap:wrap;margin:14px 0}
+#browse a{display:block;border:1px solid #b99853;border-radius:24px;padding:7px 12px;font-size:14px;color:#ffe09a;background:#09253b}
+#matches a{margin:5px;text-align:right;border-radius:10px}
+#browse a:hover{background:#ffc342;color:#031325}
+#browse{scroll-margin-top:128px}
+#browse nav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(3px,1vw,10px)}
+#browse nav a{padding:0;display:grid;place-items:center;min-height:42px;border-radius:10px;font-size:clamp(10px,3vw,16px);font-weight:700}
+body .product-grid:has([data-kind]){grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:18px;grid-auto-rows:1fr}
+body .product-grid [data-kind]{border:1px solid #354a62;border-radius:20px;overflow:hidden;background:#09233c;position:relative;grid-column:auto!important;min-width:0}
+body .product-grid [data-kind]:hover{border-color:#d6aa55;transform:translateY(-2px)}
+body .product-grid [data-kind] .product-info{display:flex;flex-direction:column;justify-content:center;align-items:stretch;text-align:right;padding:16px;gap:9px;min-width:0}
+body .product-grid [data-kind] .product-title{font-size:1.14rem;color:#ffd170;margin:0;text-align:right;text-wrap:balance}
+body .product-grid [data-kind] .product-desc{font-size:14px;line-height:1.72;color:#e1ebf5;text-align:right;margin:0;text-wrap:balance;flex:none;display:block;overflow:visible;overflow-wrap:anywhere}
+.controls{display:grid;gap:9px;margin-top:auto}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.controls :is(a,button),.leaf-info .gold{display:flex;align-items:center;justify-content:center;line-height:1.4;font-family:inherit;font-weight:700;font-size:14px;letter-spacing:0;cursor:pointer;text-decoration:none;min-height:44px;border-radius:11px;margin:0;padding:6px;background:#ffc447;color:#08182a;border:0;text-align:center}
+.controls .quiet{background:#102747;border:1px solid #98783a;color:#ffc33d;font-size:13px;min-height:39px;justify-self:start;padding:6px 18px}
+.controls .quiet.pdf{justify-self:stretch}
+.controls .btn-add-to-cart{background:#123953;color:white;border:1px solid #486883;box-shadow:none}
+.controls :is(a,button):hover,#browse nav a:hover{background:#ffe1a0;color:#031325}
+body .product-grid [data-kind] .product-image-container{position:relative;height:auto;min-height:0;aspect-ratio:auto;width:100%;align-self:stretch}
+[data-kind] .product-image-container>a{position:absolute;inset:0;display:block}
+body .product-grid [data-kind] .product-image-container img{width:100%;height:100%;object-fit:cover}
+body .product-grid [data-kind=cover]{min-height:380px;display:flex;justify-content:flex-end}
+body .product-grid [data-kind=cover] .product-image-container{position:absolute;inset:0;height:100%}
+body .product-grid [data-kind=cover] .product-info{position:relative;background:linear-gradient(transparent,rgba(1,13,28,.92) 35%,#031328);padding:78px 20px 18px;flex:0 0 auto;margin-top:auto}
+[data-kind=cover] .jotun-card-details{display:contents}
+body .product-grid [data-kind=cover] .jotun-logo-wrapper{position:absolute;inset:0 0 42%;width:100%;height:auto;transform:none}
+body .product-grid [data-kind=cover] img.jotun-image-logo{object-fit:contain}
+body .product-grid [data-kind=side],body .product-grid [data-kind=sku]{display:grid;grid-template-columns:32% minmax(0,1fr);min-height:205px}
+body .product-grid [data-kind=sku]{grid-template-rows:1fr auto;min-height:268px}
+body .product-grid [data-kind=sku] .product-info{display:contents}
+body .product-grid [data-kind=sku] .product-image-container{grid-row:1/3}
+body .product-grid [data-kind=sku] .product-title{padding:14px 12px 4px;align-self:end}
+body .product-grid [data-kind=sku] .product-desc{padding:4px 12px 12px}
+[data-kind=sku] .controls{grid-column:1/-1;padding:12px}
+@media(max-width:740px){body .product-grid:has([data-kind]){grid-template-columns:100%}body .product-grid [data-kind=side] .product-info{padding:12px}body .product-grid [data-kind=side]:has(.pair) .pair{grid-template-columns:1fr}.controls .btn-add-to-cart i{display:none}}
+.leaf-info{width:min(90vw,420px);margin:auto;color:#f4f7fa;background:#081f36;border:1px solid #ae9049;border-radius:22px;padding:18px;text-align:center}
+.leaf-info::backdrop{background:#020a16cf}
+.leaf-info img{width:100%;height:24vh;object-fit:cover;border-radius:14px}
+.leaf-info h2{color:#ffce62;margin:12px 0}
+.leaf-info p{font-size:15px;line-height:1.8;text-wrap:balance;margin:0 0 16px}
+.leaf-info button{position:absolute;top:24px;left:24px;background:#071a30;color:white;border:0;border-radius:50%;width:40px;height:40px;font-size:24px;cursor:pointer}
+body .product-grid [data-kind=cover] .product-info{background:linear-gradient(180deg,transparent 0%,rgba(3,19,40,.88) 36%,#031328 85%)}
+body .product-grid [data-kind=cover] .jotun-logo-wrapper{bottom:30%;background:linear-gradient(#0a203b,#123757)}
+body .product-grid [data-kind=cover] img.jotun-image-logo{padding:6% 5% 18%}
+body .product-grid [data-kind=side]{min-height:244px}
+body .product-grid [data-kind=side] .product-image-container img{height:100%;object-fit:cover}
+body .product-grid [data-kind=side] .product-info{padding:18px 14px;justify-content:space-evenly}
+body .product-grid [data-kind=side] .controls{margin:0}
+body .product-grid [data-kind=sku]{min-height:218px;grid-template-rows:auto 1fr auto;grid-template-columns:31% minmax(0,1fr)}
+body .product-grid [data-kind=sku] .product-title{font-size:16px;padding:10px 10px 3px}
+body .product-grid [data-kind=sku] .product-desc{font-size:13px;line-height:1.55;padding:4px 10px 8px}
+[data-kind=sku] .controls{padding:9px;gap:7px}
+[data-kind=sku] .controls .pdf{background:#ffc447;color:#08182a;border:0;font-size:15px;min-height:43px}
+[data-kind=sku] .controls .pair :is(a,button){background:#123953;color:white;border:1px solid #486883;min-height:43px;font-size:clamp(12px,3.6vw,14px)}
+[data-kind=sku] .controls .pair :is(a,button):hover{background:#1b506c}
+[data-kind=sku] .controls .pdf:hover{background:#ffdb80}
+@media(max-width:360px){body .product-grid [data-kind=side]{min-height:260px}}
+#section-actions{margin:24px auto 0;width:100%;max-width:490px;gap:12px}
+#section-actions a{display:grid;place-items:center;min-height:46px;border-radius:13px;background:#ffc447;color:#07192a;font-size:16px;font-weight:700;text-decoration:none}
+#section-actions a:hover,#section-actions a:focus-visible{background:#ffdb80}
+#jotun-card[data-kind=cover] .product-info{z-index:4;pointer-events:none}
+#jotun-card[data-kind=cover] .product-info a{pointer-events:auto}
+#jotun-card[data-kind=cover] .jotun-logo-wrapper{inset:0;display:block;background:linear-gradient(170deg,#173e60,#092846 50%,#031328)}
+#jotun-card[data-kind=cover] .jotun-card-picture{position:absolute;inset:8% 8% 51%;display:grid;place-items:center}
+#jotun-card[data-kind=cover] img.jotun-image-logo{padding:0;width:100%;height:100%;max-height:120px;object-fit:contain}
+[data-kind=sku] .controls .pair{direction:rtl}
+#shams-info .nv-footer-bottom-container{justify-content:center;text-align:center;display:flex;padding-inline:5px}
+#shams-info .nv-footer-bottom-container .nv-copyright{font-size:clamp(9px,2.8vw,11px);text-align:center;white-space:nowrap;margin:0 auto;line-height:1.6}
+.jotashield-feature :is(p,h1,h2,small){text-wrap:balance}
+.jotashield-feature p{font-size:clamp(14px,2.8vw,16px);line-height:1.75}
+.jotashield-links{display:grid;grid-template-columns:1fr;gap:9px}
+.jotashield-links a.btn{display:flex;align-items:center;justify-content:center;border-radius:12px;font-size:15px;min-height:46px;box-shadow:none}
+.jotashield-links a.btn:first-child{background:#ffc447;color:#07192a;border:1px solid #ffc447}
+.jotashield-links a.btn:last-child{background:#123953;color:white;border:1px solid #486883}
+.jotashield-links a.btn:hover{filter:brightness(1.1)}
+body:has(#contact:target) #shams-info .nv-footer-logo{gap:38px}

@@ -63,8 +63,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300..900&amp;family=Outfit:wght@400&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?footer84">
-</head>
+  <link rel="stylesheet" href="styles.css?cards106">
+<link rel="stylesheet" href="browse.css?v=115"></head>
 <body>
 
   <!-- Header Section -->
@@ -146,16 +146,12 @@
   <!-- Product Showcase Section -->
   <section id="showcase" class="showcase-section" data-testid="product-showcase-section">
     <div class="container">
-      <div class="section-header">
-        <span class="section-subtitle">مجموعتنا المختارة بعناية</span>
-        <h2 class="section-title">المجموعة المتميزة</h2>
-        <p class="section-description">
-          صُممت كل لمسة نهائية وملمس جداري بعناية فائقة وتفاصيل دقيقة، لتضفي الدفء والتميز والفخامة على منزلك.
-        </p>
-      </div>
-
-      <!-- CSS Grid Product Showcase -->
-      <div class="product-grid home-showcase-grid" data-testid="product-showcase-grid">
+      <div id="browse">
+<h2>بتدور على إيه؟</h2>
+<input type="search" aria-label="ابحث عن خامة" placeholder="ابحث عن خامة أو مقاس أو كود…">
+<nav aria-label="أقسام المعرض"><a href="jotun.html">يــوتــن</a><a href="decorations.html">ديكورات</a><a href="plastics.html">بلاستيكات</a><a href="lacquers.html">لاكيهات</a><a href="primers.html">تأسيسات</a></nav>
+<div aria-live="polite" id="matches"></div></div>
+<div class="product-grid home-showcase-grid" data-testid="product-showcase-grid">
         
         <!-- 1. Top Featured Card (Jotun Showcase) -->
         <article class="product-card" id="jotun-card" onclick="window.location.href='jotun.html'" data-testid="product-card-jotun">
@@ -371,6 +367,6 @@
     </div>
   </footer>
 
-  <script src="script.js?footer84" defer></script>
+  <script src="script.js?cards114" defer></script>
 </body>
 </html>
